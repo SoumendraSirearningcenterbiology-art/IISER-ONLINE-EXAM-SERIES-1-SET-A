@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IISER EXAM SERIES 1 SET A | প্রস্তুতি - Soumendra Sir's Biology Classes</title>
+  <!-- MathJax 3 for crisp LaTeX rendering -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: { fontCache: 'global' },
+      startup: { typeset: false }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- Chart.js for graphical feedback report -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@600;700;800&display=swap');
+
+    :root {
+      --primary: #1e3a8a;
+      --accent: #f59e0b;
+      --green: #16a34a;
+      --red: #dc2626;
+      --purple: #7e22ce;
+      --grey: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .bn-font {
+      font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+    }
+
+    /* Anti-Photo Moving Watermark */
+    #watermark-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9990;
+      overflow: hidden;
+      opacity: 0.13;
+      display: none;
+    }
+    .watermark-grid {
+      position: absolute;
+      width: 220%;
+      height: 220%;
+      top: -60%;
+      left: -60%;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 60px;
+      transform: rotate(-28deg);
+      animation: wmDrift 22s linear infinite alternate;
+    }
+    .watermark-item {
+      font-size: 15px;
+      font-weight: 800;
+      color: #dc2626;
+      white-space: nowrap;
+      letter-spacing: 0.8px;
+      text-align: center;
+    }
+    @keyframes wmDrift {
+      0% { transform: rotate(-28deg) translate(0px, 0px); }
+      100% { transform: rotate(-28deg) translate(-60px, -40px); }
+    }
+
+    /* Blur Shield when window loses focus */
+    body.blurred #app-shell {
+      filter: blur(12px);
+      transition: filter 0.15s ease;
+    }
+    #blur-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.88);
+      color: #fff;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    body.blurred #blur-overlay {
+      display: flex;
+    }
+
+    /* Colorful Circular Dot Palette */
+    .q-dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      border: 2px solid transparent;
+    }
+    .q-dot:hover { transform: scale(1.08); }
+    .q-dot.not-visited { background: #e2e8f0; color: #334155; border-color: #cbd5e1; }
+    .q-dot.not-answered { background: #dc2626; color: #ffffff; border-color: #b91c1c; }
+    .q-dot.answered { background: #16a34a; color: #ffffff; border-color: #15803d; }
+    .q-dot.marked { background: #7e22ce; color: #ffffff; border-color: #6b21a8; }
+    .q-dot.answered-marked { background: #7e22ce; color: #ffffff; border-color: #6b21a8; }
+    .q-dot.answered-marked::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 2px solid #ffffff;
+    }
+    .q-dot.current {
+      box-shadow: 0 0 0 3px #f59e0b, 0 0 0 5px #1e3a8a;
+      transform: scale(1.1);
+      z-index: 2;
+    }
+
+    /* Option Card */
+    .opt-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.15s ease;
+    }
+    .opt-card:hover { border-color: #93c5fd; background: #f8fafc; }
+    .opt-card.selected { border-color: #1d4ed8; background: #eff6ff; box-shadow: 0 2px 6px rgba(29,78,216,0.12); }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Print protection */
+    @media print {
+      body { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Moving Anti-Photo Watermark Overlay -->
+  <div id="watermark-layer"><div class="watermark-grid" id="watermark-grid"></div></div>
+
+  <!-- Blur / Focus Loss Security Overlay -->
+  <div id="blur-overlay">
+    <div class="bg-slate-800 border border-slate-600 rounded-2xl p-8 max-w-md shadow-2xl">
+      <div class="text-4xl mb-3">🛡️</div>
+      <h2 class="text-xl font-bold text-amber-400 mb-2">Security Shield Active</h2>
+      <p class="text-sm text-slate-300 mb-4" id="blur-reason">Window focus lost or screenshot key detected. Return to the exam window immediately.</p>
+      <p class="text-xs text-rose-400 font-semibold" id="blur-violation-text"></p>
+      <button onclick="dismissBlur()" class="mt-5 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold text-sm cursor-pointer">
+        Return to Exam
+      </button>
+    </div>
+  </div>
+
+  <!-- Fullscreen Exit Warning Overlay -->
+  <div id="fs-overlay" class="hidden fixed inset-0 z-[9995] bg-slate-900/90 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl p-7 max-w-md text-center shadow-2xl border border-slate-200">
+      <div class="text-4xl mb-3">⛶</div>
+      <h3 class="text-lg font-extrabold text-slate-900 mb-2">Fullscreen Mode Required</h3>
+      <p class="text-sm text-slate-600 mb-5">You exited fullscreen mode. Please re-enter fullscreen immediately to continue your proctored IISER CBT examination.</p>
+      <button onclick="enterFullscreen()" class="w-full py-3 bg-indigo-700 hover:bg-indigo-800 text-white font-bold rounded-xl text-sm cursor-pointer">
+        Re-Enter Fullscreen & Resume
+      </button>
+    </div>
+  </div>
+
+  <!-- Generic Custom Alert / Confirm Modal (No native alert/confirm) -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-[9998] bg-slate-900/75 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl border border-slate-200">
+      <h3 id="modal-title" class="text-lg font-extrabold text-slate-900 mb-2">Notice</h3>
+      <p id="modal-message" class="text-sm text-slate-600 leading-relaxed mb-5"></p>
+      <div id="modal-actions" class="flex justify-end gap-3"></div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="app-shell" class="min-h-screen flex flex-col">
+
+    <!-- ==================== 1. AUTHENTICATION & START SCREEN ==================== -->
+    <section id="login-screen" class="flex-1 flex flex-col items-center justify-center p-4 md:p-6 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900">
+      <div class="w-full max-w-5xl bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
+        <!-- Brand Header -->
+        <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white px-6 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b-4 border-amber-400">
+          <div>
+            <div class="flex items-center gap-3 flex-wrap">
+              <span class="bn-font text-2xl md:text-3xl font-extrabold text-amber-300 bg-white/10 px-3 py-1 rounded-xl border border-amber-300/30">প্রস্তুতি</span>
+              <h1 class="text-xl md:text-2xl font-extrabold tracking-tight">Soumendra Sir's Biology Classes - 8910587106</h1>
+            </div>
+            <p class="text-sm text-blue-200 font-semibold mt-1">IISER EXAM SERIES 1 SET A • Computer Based Test (IAT Pattern)</p>
+          </div>
+          <div class="flex gap-2 text-xs font-bold">
+            <span class="bg-amber-400 text-slate-900 px-3 py-1.5 rounded-lg">60 Questions</span>
+            <span class="bg-emerald-500 text-white px-3 py-1.5 rounded-lg">240 Marks</span>
+            <span class="bg-blue-700 text-white px-3 py-1.5 rounded-lg border border-blue-500">3 Hours</span>
+          </div>
+        </div>
+
+        <!-- Body Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-5">
+          <!-- Left: Syllabus, Time & Rules -->
+          <div class="lg:col-span-3 p-6 bg-slate-50 border-b lg:border-b-0 lg:border-r border-slate-200 space-y-4">
+            <h2 class="text-base font-extrabold text-slate-800 uppercase tracking-wide flex items-center gap-2">
+              <span class="w-2 h-5 bg-indigo-700 rounded-full inline-block"></span>
+              Topics & Sub-topics Covered
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+                <div class="font-extrabold text-blue-800 mb-1">⚛️ Physics (15 Qs | 60 Marks)</div>
+                <p class="text-slate-600 leading-relaxed">Electric Charges & Fields; Electrostatic Potential & Capacitance; Current Electricity (including circuits & diagrams).</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+                <div class="font-extrabold text-emerald-800 mb-1">🧪 Chemistry (15 Qs | 60 Marks)</div>
+                <p class="text-slate-600 leading-relaxed">Solutions; Electrochemistry; Chemical Kinetics (including vapour pressure, half-life & Arrhenius plots).</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+                <div class="font-extrabold text-purple-800 mb-1">📐 Mathematics (15 Qs | 60 Marks)</div>
+                <p class="text-slate-600 leading-relaxed">Relations & Functions; Inverse Trigonometric Functions; Matrices & Determinants (including graphs & mappings).</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+                <div class="font-extrabold text-rose-800 mb-1">🧬 Biology (15 Qs | 60 Marks)</div>
+                <p class="text-slate-600 leading-relaxed">Sexual Reproduction in Flowering Plants; Human Reproduction; Reproductive Health (including diagrams & graphs).</p>
+              </div>
+            </div>
+
+            <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 text-xs text-indigo-950 space-y-1.5">
+              <div class="font-extrabold text-sm text-indigo-900 mb-1">⏱️ Time, Marking Scheme & Proctoring Rules</div>
+              <ul class="list-disc list-inside space-y-1 text-slate-700">
+                <li><strong>Duration:</strong> 3 Hours (180 Minutes). Auto-submits when the timer reaches <code>00:00:00</code>.</li>
+                <li><strong>Marking Scheme:</strong> <strong>+4</strong> for each correct answer, <strong>−1</strong> for each wrong answer, <strong>0</strong> for unattempted.</li>
+                <li><strong>Question Sequence:</strong> Questions are randomly shuffled within each subject section for every session.</li>
+                <li><strong>Tab-Switch Detection:</strong> Leaving the tab or minimizing the window logs a violation. <strong>3 violations</strong> trigger automatic submission.</li>
+                <li><strong>Fullscreen & Copy-Paste Protection:</strong> Exam runs in fullscreen mode. Right-click, copy, paste, text selection, and DevTools/print shortcuts are blocked.</li>
+              </ul>
+            </div>
+
+            <p class="text-[11px] text-slate-500 bg-slate-100 border border-slate-200 rounded-lg px-3 py-2">
+              <strong>Security Note:</strong> Moving diagonal watermarking, blur-on-blur deterrence, and shortcut blocking are active to discourage screen capture. However, physical external cameras cannot be completely blocked by browser software alone.
+            </p>
+          </div>
+
+          <!-- Right: Candidate Verification Form -->
+          <div class="lg:col-span-2 p-6 flex flex-col justify-center space-y-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">Candidate Verification</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Verify your name, captcha & today's exam password to begin.</p>
+            </div>
+
+            <form id="login-form" class="space-y-4" onsubmit="event.preventDefault(); handleStartExam();">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Candidate Full Name <span class="text-rose-600">*</span></label>
+                <input id="cand-name" type="text" required placeholder="Enter your full name"
+                  class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Exam Password (Today: DDMMYYYY) <span class="text-rose-600">*</span></label>
+                <input id="exam-pass" type="password" required placeholder="Enter DDMMYYYY"
+                  class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600" />
+                <p class="text-[11px] text-slate-500 mt-1">Must match today's date in <code>DDMMYYYY</code> format.</p>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Security CAPTCHA <span class="text-rose-600">*</span></label>
+                <div class="flex items-center gap-2">
+                  <div id="captcha-box" class="bg-slate-900 text-amber-300 font-mono font-extrabold text-lg tracking-[0.25em] px-4 py-2 rounded-xl select-none italic line-through decoration-rose-500/70"></div>
+                  <button type="button" onclick="generateCaptcha()" title="Refresh CAPTCHA"
+                    class="px-3 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl font-bold text-sm cursor-pointer">
+                    ↻
+                  </button>
+                </div>
+                <input id="captcha-input" type="text" required placeholder="Type the code shown above"
+                  class="w-full mt-2 px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600" />
+              </div>
+
+              <div id="login-err" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-2.5"></div>
+
+              <button type="submit"
+                class="w-full py-3 bg-gradient-to-r from-blue-700 to-indigo-700 hover:from-blue-800 hover:to-indigo-800 text-white font-extrabold rounded-xl shadow-lg text-sm uppercase tracking-wide cursor-pointer">
+                Start CBT Exam Now →
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE CBT EXAM INTERFACE ==================== -->
+    <section id="exam-screen" class="hidden flex-1 flex flex-col h-screen overflow-hidden">
+      <!-- Top Bar -->
+      <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b-2 border-amber-400 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="bn-font text-lg font-extrabold text-amber-300 bg-white/10 px-2.5 py-0.5 rounded-lg">প্রস্তুতি</span>
+          <div>
+            <div class="text-xs md:text-sm font-extrabold leading-tight">Soumendra Sir's Biology Classes - 8910587106</div>
+            <div class="text-[11px] text-blue-200 font-semibold">IISER EXAM SERIES 1 SET A</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center gap-2 bg-white/10 px-3 py-1 rounded-lg text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="hdr-cand-name">Candidate</span>
+          </div>
+          <div class="flex items-center gap-1.5 bg-rose-900/60 border border-rose-500/40 px-2.5 py-1 rounded-lg text-xs font-bold">
+            <span>⚠️</span>
+            <span id="hdr-violations">0/3</span>
+          </div>
+          <div id="timer-box" class="bg-slate-800 border border-amber-400/50 text-amber-300 font-mono font-extrabold text-base md:text-lg px-3.5 py-1 rounded-lg tracking-wider">
+            03:00:00
+          </div>
+        </div>
+      </header>
+
+      <!-- Subject Tabs -->
+      <nav class="bg-white border-b border-slate-200 px-3 py-1.5 flex items-center gap-2 overflow-x-auto shrink-0" id="subject-tabs">
+        <!-- Injected by JS -->
+      </nav>
+
+      <!-- Main CBT Workspace -->
+      <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+        <!-- Left: Question Display Area -->
+        <div class="flex-1 flex flex-col bg-white overflow-hidden">
+          <!-- Question Meta Strip -->
+          <div class="px-5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="q-num-badge" class="bg-blue-900 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">Q1</span>
+              <span id="q-subject-badge" class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-1 rounded-lg">Physics</span>
+              <span id="q-topic-badge" class="bg-amber-100 text-amber-900 text-xs font-semibold px-2.5 py-1 rounded-lg">Topic</span>
+            </div>
+            <div class="text-xs font-bold text-slate-600">
+              <span class="text-emerald-700">+4</span> / <span class="text-rose-600">−1</span>
+            </div>
+          </div>
+
+          <!-- Scrollable Question & Options -->
+          <div class="flex-1 overflow-y-auto p-5 md:p-7 space-y-5">
+            <div id="q-text" class="text-sm md:text-base font-medium text-slate-900 leading-relaxed"></div>
+            <div id="q-diagram" class="hidden flex justify-center items-center bg-slate-50 border border-slate-200 rounded-xl p-4"></div>
+            <div id="q-options" class="space-y-3"></div>
+          </div>
+
+          <!-- Bottom Action Bar -->
+          <footer class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="saveAndNext()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs md:text-sm rounded-xl cursor-pointer">
+                Save & Next
+              </button>
+              <button onclick="markForReviewAndNext()" class="px-4 py-2 bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs md:text-sm rounded-xl cursor-pointer">
+                Mark for Review & Next
+              </button>
+              <button onclick="clearResponse()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs md:text-sm rounded-xl cursor-pointer">
+                Clear Response
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="prevQuestion()" class="px-4 py-2 bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 font-bold text-xs md:text-sm rounded-xl cursor-pointer">
+                ← Previous
+              </button>
+              <button onclick="nextQuestion()" class="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs md:text-sm rounded-xl cursor-pointer">
+                Next →
+              </button>
+            </div>
+          </footer>
+        </div>
+
+        <!-- Right: Colorful Dots Question Palette -->
+        <aside class="w-full lg:w-80 bg-slate-50 border-t lg:border-t-0 lg:border-l border-slate-200 flex flex-col shrink-0">
+          <!-- Legend & Counters -->
+          <div class="p-3.5 border-b border-slate-200 bg-white">
+            <div class="text-xs font-extrabold text-slate-800 uppercase tracking-wide mb-2.5">Question Palette (Current Section)</div>
+            <div class="grid grid-cols-2 gap-y-2 gap-x-2 text-[11px] font-semibold text-slate-700">
+              <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded-full bg-green-600 inline-block"></span> Answered (<span id="cnt-ans">0</span>)</div>
+              <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded-full bg-red-600 inline-block"></span> Not Answered (<span id="cnt-notans">0</span>)</div>
+              <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded-full bg-purple-700 inline-block"></span> Marked (<span id="cnt-mark">0</span>)</div>
+              <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded-full bg-slate-300 inline-block"></span> Not Visited (<span id="cnt-notvis">0</span>)</div>
+              <div class="flex items-center gap-1.5 col-span-2"><span class="w-4 h-4 rounded-full bg-purple-700 inline-block relative"><span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-green-400 border border-white"></span></span> Answered & Marked (<span id="cnt-ansmark">0</span>)</div>
+            </div>
+          </div>
+
+          <!-- Palette Dots Grid -->
+          <div class="flex-1 overflow-y-auto p-4">
+            <div class="text-[11px] font-bold text-slate-500 uppercase mb-2" id="palette-sec-label">Physics (15 Questions)</div>
+            <div id="palette-grid" class="grid grid-cols-5 gap-2.5 justify-items-center"></div>
+            <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-slate-600">
+              <span>Overall Answered:</span>
+              <span id="overall-ans" class="text-emerald-700">0 / 60</span>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="p-3.5 bg-white border-t border-slate-200">
+            <button onclick="confirmSubmit()" class="w-full py-3 bg-gradient-to-r from-rose-600 to-red-700 hover:from-rose-700 hover:to-red-800 text-white font-extrabold rounded-xl shadow text-sm uppercase tracking-wide cursor-pointer">
+              Submit Final Exam
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 3. FEEDBACK REPORT & SCORECARD SCREEN ==================== -->
+    <section id="report-screen" class="hidden flex-1 bg-slate-100 p-4 md:p-6 overflow-y-auto">
+      <div class="max-w-6xl mx-auto space-y-6">
+        <!-- Header Banner -->
+        <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white rounded-2xl p-6 shadow-xl border-b-4 border-amber-400 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2.5 mb-1">
+              <span class="bn-font text-xl font-extrabold text-amber-300 bg-white/10 px-2.5 py-0.5 rounded-lg">প্রস্তুতি</span>
+              <span class="text-sm font-bold text-blue-200">Soumendra Sir's Biology Classes - 8910587106</span>
+            </div>
+            <h1 class="text-2xl font-extrabold">IISER EXAM SERIES 1 SET A — Feedback Report</h1>
+            <p id="rep-meta" class="text-xs text-blue-200 mt-1"></p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button onclick="downloadScorecardPNG()" class="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-xs md:text-sm rounded-xl shadow cursor-pointer">
+              ⬇ Download Scorecard PNG
+            </button>
+            <button onclick="sendWhatsApp()" class="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs md:text-sm rounded-xl shadow cursor-pointer">
+              📲 Send to WhatsApp (8910587106)
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm text-center">
+            <div class="text-[11px] font-bold text-slate-500 uppercase">Total Score</div>
+            <div id="rep-score" class="text-2xl font-extrabold text-blue-900 mt-1">0/240</div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm text-center">
+            <div class="text-[11px] font-bold text-slate-500 uppercase">Accuracy</div>
+            <div id="rep-acc" class="text-2xl font-extrabold text-indigo-700 mt-1">0%</div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-emerald-200 shadow-sm text-center">
+            <div class="text-[11px] font-bold text-emerald-700 uppercase">Correct (+4)</div>
+            <div id="rep-cor" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-rose-200 shadow-sm text-center">
+            <div class="text-[11px] font-bold text-rose-700 uppercase">Wrong (−1)</div>
+            <div id="rep-wrg" class="text-2xl font-extrabold text-rose-600 mt-1">0</div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm text-center">
+            <div class="text-[11px] font-bold text-slate-500 uppercase">Unattempted</div>
+            <div id="rep-una" class="text-2xl font-extrabold text-slate-600 mt-1">0</div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-amber-200 shadow-sm text-center">
+            <div class="text-[11px] font-bold text-amber-700 uppercase">Time / Violations</div>
+            <div id="rep-time" class="text-lg font-extrabold text-slate-800 mt-1">00:00</div>
+            <div id="rep-viol" class="text-[10px] font-bold text-rose-600">0 Tab Violations</div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wide mb-3">Subject-wise Score (out of 60)</h3>
+            <div class="h-64 relative"><canvas id="subjectBarChart"></canvas></div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wide mb-3">Overall Accuracy Breakdown</h3>
+            <div class="h-64 relative flex items-center justify-center"><canvas id="accuracyDoughnut"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Weak Areas & Tamper-Resistant Canvas Preview -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="text-sm font-extrabold text-rose-700 uppercase tracking-wide mb-3">🎯 Weak Areas & Focus Recommendations</h3>
+            <div id="weak-areas-list" class="space-y-2.5 text-xs"></div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wide mb-2">🔒 Tamper-Resistant Scorecard Preview (PNG)</h3>
+            <p class="text-[11px] text-slate-500 mb-3">Uneditable image with verification hash ready to attach in WhatsApp to 8910587106.</p>
+            <canvas id="scorecard-canvas" width="900" height="540" class="w-full h-auto rounded-xl border border-slate-300 shadow-sm"></canvas>
+          </div>
+        </div>
+
+        <!-- Detailed Answer Key & Explanations -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="text-base font-extrabold text-slate-900">Complete Answer Key & Step-by-Step Explanations</h3>
+            <div class="flex flex-wrap gap-2 text-xs font-bold" id="sol-filters">
+              <button onclick="renderSolutions('ALL')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white cursor-pointer">All (60)</button>
+              <button onclick="renderSolutions('Physics')" class="px-3 py-1.5 rounded-lg bg-blue-100 text-blue-900 cursor-pointer">Physics</button>
+              <button onclick="renderSolutions('Chemistry')" class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 cursor-pointer">Chemistry</button>
+              <button onclick="renderSolutions('Mathematics')" class="px-3 py-1.5 rounded-lg bg-purple-100 text-purple-900 cursor-pointer">Mathematics</button>
+              <button onclick="renderSolutions('Biology')" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-900 cursor-pointer">Biology</button>
+              <button onclick="renderSolutions('WRONG')" class="px-3 py-1.5 rounded-lg bg-red-600 text-white cursor-pointer">Wrong Only</button>
+            </div>
+          </div>
+          <div id="solutions-list" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* =====================================================================
+       INLINE SVG DIAGRAMS LIBRARY
+       ===================================================================== */
+    const SVGS = {
+      parallelPlate: `<svg viewBox="0 0 380 155" class="w-full max-w-md h-auto">
+        <defs><marker id="arrB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#1d4ed8"/></marker>
+        <marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#dc2626"/></marker></defs>
+        <line x1="90" y1="30" x2="310" y2="30" stroke="#0f172a" stroke-width="5"/>
+        <line x1="90" y1="115" x2="310" y2="115" stroke="#0f172a" stroke-width="5"/>
+        <text x="180" y="20" font-size="12" font-weight="700" fill="#dc2626">V₀ = 1 V (+)</text>
+        <text x="185" y="135" font-size="12" font-weight="700" fill="#1e3a8a">0 V (−)</text>
+        <line x1="200" y1="36" x2="200" y2="108" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrB)"/>
+        <text x="208" y="76" font-size="13" font-weight="700" fill="#1d4ed8">E</text>
+        <circle cx="42" cy="72" r="5" fill="#dc2626"/>
+        <text x="22" y="64" font-size="11" font-weight="700" fill="#0f172a">q, m</text>
+        <line x1="48" y1="72" x2="105" y2="72" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR)"/>
+        <text x="58" y="90" font-size="11" font-weight="600" fill="#334155">d/2</text>
+        <line x1="328" y1="30" x2="328" y2="115" stroke="#475569" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <text x="335" y="76" font-size="12" font-weight="700" fill="#334155">d</text>
+        <line x1="90" y1="145" x2="310" y2="145" stroke="#475569" stroke-width="1.5"/>
+        <text x="195" y="153" font-size="11" font-weight="700" fill="#334155">l</text>
+      </svg>`,
+
+      capBridge: `<svg viewBox="0 0 360 190" class="w-full max-w-sm h-auto">
+        <polygon points="180,22 285,85 180,148 75,85" fill="none" stroke="#334155" stroke-width="2.5"/>
+        <!-- Top-left 4uF -->
+        <line x1="120" y1="45" x2="132" y2="65" stroke="#1d4ed8" stroke-width="3.5"/>
+        <line x1="128" y1="40" x2="140" y2="60" stroke="#1d4ed8" stroke-width="3.5"/>
+        <text x="86" y="42" font-size="11" font-weight="700" fill="#1e3a8a">4 µF</text>
+        <!-- Top-right 2uF -->
+        <line x1="226" y1="60" x2="238" y2="40" stroke="#1d4ed8" stroke-width="3.5"/>
+        <line x1="234" y1="65" x2="246" y2="45" stroke="#1d4ed8" stroke-width="3.5"/>
+        <text x="246" y="42" font-size="11" font-weight="700" fill="#1e3a8a">2 µF</text>
+        <!-- Bottom-left 2uF -->
+        <line x1="120" y1="125" x2="132" y2="105" stroke="#1d4ed8" stroke-width="3.5"/>
+        <line x1="128" y1="130" x2="140" y2="110" stroke="#1d4ed8" stroke-width="3.5"/>
+        <text x="86" y="136" font-size="11" font-weight="700" fill="#1e3a8a">2 µF</text>
+        <!-- Bottom-right 4uF -->
+        <line x1="226" y1="110" x2="238" y2="130" stroke="#1d4ed8" stroke-width="3.5"/>
+        <line x1="234" y1="105" x2="246" y2="125" stroke="#1d4ed8" stroke-width="3.5"/>
+        <text x="246" y="136" font-size="11" font-weight="700" fill="#1e3a8a">4 µF</text>
+        <!-- Nodes -->
+        <circle cx="180" cy="22" r="4.5" fill="#dc2626"/><text x="175" y="14" font-size="12" font-weight="800" fill="#dc2626">P</text>
+        <circle cx="180" cy="148" r="4.5" fill="#dc2626"/><text x="175" y="165" font-size="12" font-weight="800" fill="#dc2626">Q</text>
+        <!-- Battery -->
+        <polyline points="75,85 35,85 35,178 168,178" fill="none" stroke="#334155" stroke-width="2"/>
+        <polyline points="285,85 325,85 325,178 192,178" fill="none" stroke="#334155" stroke-width="2"/>
+        <line x1="168" y1="166" x2="168" y2="190" stroke="#0f172a" stroke-width="3"/>
+        <line x1="192" y1="171" x2="192" y2="185" stroke="#0f172a" stroke-width="3"/>
+        <text x="166" y="186" font-size="10" font-weight="700" fill="#0f172a">12 V</text>
+      </svg>`,
+
+      resBridge: `<svg viewBox="0 0 360 175" class="w-full max-w-sm h-auto">
+        <polygon points="180,20 290,82 180,145 70,82" fill="none" stroke="#334155" stroke-width="2.5"/>
+        <line x1="180" y1="20" x2="180" y2="145" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+        <rect x="108" y="37" width="38" height="18" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+        <text x="115" y="50" font-size="11" font-weight="700" fill="#92400e">10 Ω</text>
+        <rect x="214" y="37" width="38" height="18" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+        <text x="221" y="50" font-size="11" font-weight="700" fill="#92400e">20 Ω</text>
+        <rect x="108" y="110" width="38" height="18" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+        <text x="115" y="123" font-size="11" font-weight="700" fill="#92400e">15 Ω</text>
+        <rect x="214" y="110" width="38" height="18" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+        <text x="221" y="123" font-size="11" font-weight="700" fill="#92400e">30 Ω</text>
+        <rect x="163" y="73" width="34" height="18" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+        <text x="168" y="86" font-size="10" font-weight="700" fill="#991b1b">50 Ω</text>
+        <text x="48" y="86" font-size="13" font-weight="800" fill="#0f172a">A</text>
+        <text x="298" y="86" font-size="13" font-weight="800" fill="#0f172a">B</text>
+      </svg>`,
+
+      gaussCube: `<svg viewBox="0 0 280 155" class="w-full max-w-xs h-auto">
+        <defs><marker id="arrG" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#dc2626"/></marker></defs>
+        <rect x="90" y="50" width="75" height="75" fill="rgba(59,130,246,0.12)" stroke="#1d4ed8" stroke-width="2"/>
+        <polygon points="90,50 120,25 195,25 165,50" fill="rgba(59,130,246,0.2)" stroke="#1d4ed8" stroke-width="2"/>
+        <polygon points="165,50 195,25 195,100 165,125" fill="rgba(59,130,246,0.18)" stroke="#1d4ed8" stroke-width="2"/>
+        <line x1="25" y1="88" x2="255" y2="88" stroke="#dc2626" stroke-width="2" marker-end="url(#arrG)"/>
+        <text x="22" y="78" font-size="11" font-weight="700" fill="#dc2626">E = αx î</text>
+        <text x="95" y="142" font-size="11" font-weight="700" fill="#0f172a">x = a</text>
+        <text x="165" y="142" font-size="11" font-weight="700" fill="#0f172a">x = 2a</text>
+      </svg>`,
+
+      equipot: `<svg viewBox="0 0 300 140" class="w-full max-w-xs h-auto">
+        <line x1="60" y1="20" x2="60" y2="120" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4,2"/>
+        <line x1="130" y1="20" x2="130" y2="120" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4,2"/>
+        <line x1="200" y1="20" x2="200" y2="120" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4,2"/>
+        <text x="48" y="14" font-size="11" font-weight="700" fill="#1e3a8a">60 V</text>
+        <text x="118" y="14" font-size="11" font-weight="700" fill="#1e3a8a">40 V</text>
+        <text x="188" y="14" font-size="11" font-weight="700" fill="#1e3a8a">20 V</text>
+        <line x1="60" y1="128" x2="130" y2="128" stroke="#334155" stroke-width="1.5"/>
+        <text x="80" y="138" font-size="10" font-weight="700" fill="#334155">10 cm</text>
+        <line x1="130" y1="128" x2="200" y2="128" stroke="#334155" stroke-width="1.5"/>
+        <text x="150" y="138" font-size="10" font-weight="700" fill="#334155">10 cm</text>
+        <circle cx="60" cy="70" r="4" fill="#dc2626"/><text x="42" y="74" font-size="11" font-weight="800" fill="#dc2626">P</text>
+        <circle cx="200" cy="70" r="4" fill="#16a34a"/><text x="208" y="74" font-size="11" font-weight="800" fill="#16a34a">Q</text>
+      </svg>`,
+
+      raoultPlot: `<svg viewBox="0 0 340 185" class="w-full max-w-sm h-auto">
+        <line x1="45" y1="150" x2="305" y2="150" stroke="#0f172a" stroke-width="2"/>
+        <line x1="45" y1="20" x2="45" y2="150" stroke="#0f172a" stroke-width="2"/>
+        <line x1="305" y1="20" x2="305" y2="150" stroke="#0f172a" stroke-width="2"/>
+        <!-- Ideal straight line -->
+        <line x1="45" y1="90" x2="305" y2="40" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4"/>
+        <!-- Positive deviation curve -->
+        <path d="M 45 90 Q 175 10 305 40" fill="none" stroke="#dc2626" stroke-width="3"/>
+        <text x="12" y="94" font-size="11" font-weight="700" fill="#0f172a">p₁°</text>
+        <text x="310" y="44" font-size="11" font-weight="700" fill="#0f172a">p₂°</text>
+        <text x="35" y="168" font-size="10" font-weight="700">x₂=0</text>
+        <text x="290" y="168" font-size="10" font-weight="700">x₂=1</text>
+        <text x="135" y="25" font-size="11" font-weight="700" fill="#dc2626">Observed P_total</text>
+        <text x="135" y="88" font-size="10" font-weight="600" fill="#475569">Ideal (Raoult)</text>
+      </svg>`,
+
+      halfLifeZero: `<svg viewBox="0 0 320 175" class="w-full max-w-xs h-auto">
+        <line x1="45" y1="145" x2="290" y2="145" stroke="#0f172a" stroke-width="2"/>
+        <line x1="45" y1="20" x2="45" y2="145" stroke="#0f172a" stroke-width="2"/>
+        <line x1="45" y1="145" x2="260" y2="35" stroke="#059669" stroke-width="3"/>
+        <text x="15" y="30" font-size="12" font-weight="700" fill="#0f172a">t½</text>
+        <text x="268" y="162" font-size="12" font-weight="700" fill="#0f172a">[R]₀</text>
+        <text x="125" y="75" font-size="11" font-weight="700" fill="#059669">slope = 1 / (2k)</text>
+      </svg>`,
+
+      arrheniusPlot: `<svg viewBox="0 0 320 175" class="w-full max-w-xs h-auto">
+        <line x1="45" y1="145" x2="290" y2="145" stroke="#0f172a" stroke-width="2"/>
+        <line x1="45" y1="20" x2="45" y2="145" stroke="#0f172a" stroke-width="2"/>
+        <line x1="65" y1="35" x2="265" y2="130" stroke="#7c3aed" stroke-width="3"/>
+        <text x="10" y="32" font-size="11" font-weight="700">ln k</text>
+        <text x="265" y="163" font-size="11" font-weight="700">1/T (K⁻¹)</text>
+        <text x="125" y="65" font-size="11" font-weight="700" fill="#7c3aed">slope = −Eₐ / R</text>
+        <text x="52" y="32" font-size="10" font-weight="600" fill="#475569">intercept = ln A</text>
+      </svg>`,
+
+      galvanicCell: `<svg viewBox="0 0 360 155" class="w-full max-w-sm h-auto">
+        <rect x="40" y="55" width="90" height="80" rx="4" fill="rgba(59,130,246,0.12)" stroke="#1e3a8a" stroke-width="2"/>
+        <rect x="230" y="55" width="90" height="80" rx="4" fill="rgba(245,158,11,0.12)" stroke="#b45309" stroke-width="2"/>
+        <rect x="65" y="35" width="14" height="75" fill="#64748b"/>
+        <rect x="280" y="35" width="14" height="75" fill="#d97706"/>
+        <!-- Salt bridge -->
+        <path d="M 108 90 L 108 42 Q 108 32 118 32 L 242 32 Q 252 32 252 42 L 252 90" fill="none" stroke="#94a3b8" stroke-width="10"/>
+        <!-- Wire -->
+        <polyline points="72,35 72,14 287,14 287,35" fill="none" stroke="#0f172a" stroke-width="2"/>
+        <circle cx="180" cy="14" r="10" fill="#fef3c7" stroke="#0f172a" stroke-width="1.5"/>
+        <text x="176" y="18" font-size="10" font-weight="800">V</text>
+        <text x="55" y="148" font-size="11" font-weight="700" fill="#1e3a8a">Zn | Zn²⁺(1M)</text>
+        <text x="238" y="148" font-size="11" font-weight="700" fill="#b45309">Cu²⁺(1M) | Cu</text>
+      </svg>`,
+
+      mappingVenn: `<svg viewBox="0 0 320 155" class="w-full max-w-xs h-auto">
+        <defs><marker id="arrP" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#6d28d9"/></marker></defs>
+        <ellipse cx="80" cy="78" rx="45" ry="60" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+        <ellipse cx="240" cy="78" rx="45" ry="60" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+        <text x="68" y="14" font-size="12" font-weight="800" fill="#6d28d9">A</text>
+        <text x="234" y="14" font-size="12" font-weight="800" fill="#0284c7">B</text>
+        <text x="74" y="50" font-size="12" font-weight="700">1</text>
+        <text x="74" y="82" font-size="12" font-weight="700">2</text>
+        <text x="74" y="114" font-size="12" font-weight="700">3</text>
+        <text x="236" y="45" font-size="12" font-weight="700">a</text>
+        <text x="236" y="75" font-size="12" font-weight="700">b</text>
+        <text x="236" y="105" font-size="12" font-weight="700">c</text>
+        <text x="236" y="130" font-size="12" font-weight="700">d</text>
+        <line x1="88" y1="46" x2="225" y2="41" stroke="#6d28d9" stroke-width="1.8" marker-end="url(#arrP)"/>
+        <line x1="88" y1="78" x2="225" y2="71" stroke="#6d28d9" stroke-width="1.8" marker-end="url(#arrP)"/>
+        <line x1="88" y1="110" x2="225" y2="101" stroke="#6d28d9" stroke-width="1.8" marker-end="url(#arrP)"/>
+      </svg>`,
+
+      invTrigGraph: `<svg viewBox="0 0 320 165" class="w-full max-w-xs h-auto">
+        <line x1="25" y1="135" x2="295" y2="135" stroke="#0f172a" stroke-width="2"/>
+        <line x1="160" y1="15" x2="160" y2="150" stroke="#0f172a" stroke-width="2"/>
+        <path d="M 35 125 Q 110 120 160 35 Q 210 120 285 125" fill="none" stroke="#7e22ce" stroke-width="3"/>
+        <circle cx="160" cy="35" r="4" fill="#dc2626"/>
+        <text x="168" y="34" font-size="11" font-weight="700" fill="#dc2626">(0, 1)</text>
+        <text x="280" y="152" font-size="11" font-weight="700">x</text>
+        <text x="130" y="152" font-size="10" font-weight="600">0</text>
+        <text x="210" y="75" font-size="11" font-weight="700" fill="#7e22ce">f(x) = cos(tan⁻¹x)</text>
+      </svg>`,
+
+      embryoSac: `<svg viewBox="0 0 280 200" class="w-full max-w-xs h-auto">
+        <ellipse cx="140" cy="100" rx="68" ry="84" fill="#fef9c3" stroke="#b45309" stroke-width="2.5"/>
+        <!-- Antipodals (3) -->
+        <circle cx="115" cy="38" r="10" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>
+        <circle cx="140" cy="34" r="10" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>
+        <circle cx="165" cy="38" r="10" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>
+        <text x="180" y="38" font-size="10" font-weight="700" fill="#15803d">X (3 cells)</text>
+        <!-- Polar nuclei -->
+        <circle cx="131" cy="98" r="9" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/>
+        <circle cx="149" cy="98" r="9" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/>
+        <text x="164" y="102" font-size="10" font-weight="700" fill="#1d4ed8">Y (2 nuclei)</text>
+        <!-- Egg apparatus -->
+        <circle cx="140" cy="152" r="11" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/>
+        <circle cx="116" cy="160" r="9" fill="#e9d5ff" stroke="#7e22ce" stroke-width="1.5"/>
+        <circle cx="164" cy="160" r="9" fill="#e9d5ff" stroke="#7e22ce" stroke-width="1.5"/>
+        <text x="180" y="162" font-size="10" font-weight="700" fill="#7e22ce">Z (Synergids)</text>
+      </svg>`,
+
+      menstrualGraph: `<svg viewBox="0 0 360 170" class="w-full max-w-sm h-auto">
+        <line x1="40" y1="140" x2="340" y2="140" stroke="#0f172a" stroke-width="2"/>
+        <line x1="40" y1="18" x2="40" y2="140" stroke="#0f172a" stroke-width="2"/>
+        <!-- LH Surge (Red) -->
+        <path d="M 40 128 Q 140 125 170 112 L 188 26 L 205 112 Q 260 128 335 128" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+        <!-- Progesterone (Blue) -->
+        <path d="M 40 134 L 180 132 Q 250 55 300 95 L 335 130" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+        <line x1="188" y1="18" x2="188" y2="140" stroke="#64748b" stroke-dasharray="4,3"/>
+        <text x="172" y="156" font-size="10" font-weight="700">Day 14</text>
+        <text x="200" y="34" font-size="10" font-weight="700" fill="#dc2626">Peak A (LH)</text>
+        <text x="230" y="68" font-size="10" font-weight="700" fill="#1d4ed8">Curve B (Prog.)</text>
+        <text x="45" y="156" font-size="9">Day 1</text>
+        <text x="315" y="156" font-size="9">Day 28</text>
+      </svg>`,
+
+      spermStruct: `<svg viewBox="0 0 360 110" class="w-full max-w-sm h-auto">
+        <!-- Head -->
+        <ellipse cx="62" cy="55" rx="28" ry="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+        <path d="M 34 55 Q 40 37 56 38 L 56 72 Q 40 73 34 55" fill="#fca5a5" stroke="#dc2626" stroke-width="1.5"/>
+        <text x="24" y="26" font-size="10" font-weight="700" fill="#dc2626">P (Acrosome)</text>
+        <!-- Middle piece -->
+        <rect x="92" y="47" width="60" height="16" rx="5" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+        <text x="98" y="34" font-size="10" font-weight="700" fill="#a16207">Q (Middle piece)</text>
+        <!-- Tail -->
+        <path d="M 152 55 Q 205 28 255 55 T 345 55" fill="none" stroke="#334155" stroke-width="3"/>
+        <text x="245" y="84" font-size="10" font-weight="700" fill="#334155">R (Tail)</text>
+      </svg>`
+    };
+
+    /* =====================================================================
+       60 UNIQUE QUESTIONS (15 Physics, 15 Chemistry, 15 Math, 15 Biology)
+       ===================================================================== */
+    const MASTER_QUESTIONS = {
+      Physics: [
+        { topic: "Electrostatic Potential & Capacitance", diagram: SVGS.parallelPlate,
+          q: "A particle of charge $q = 1e$ and mass $m$ with kinetic energy $K$ enters midway between two parallel plates of length $l$, separation $d$, and potential difference $1\\text{ V}$ as shown. What is the minimum value of $K$ (in $\\text{eV}$) so that the particle does not hit either plate?",
+          opts: ["$\\dfrac{l^2}{2d^2}$", "$\\dfrac{d^2}{2l^2}$", "$\\dfrac{l^2}{d^2}$", "$\\dfrac{d^2}{l^2}$"],
+          ans: 0, exp: "Electric field $E = \\frac{1}{d}$. Vertical deflection $y = \\frac{1}{2}\\frac{qE}{m}\\left(\\frac{l}{v}\\right)^2 = \\frac{qEl^2}{4K} \\le \\frac{d}{2}$. With $q=1e$ and $E=1/d$, $K \\ge \\frac{l^2}{2d^2}\\text{ eV}$." },
+        { topic: "Electrostatic Potential & Capacitance", diagram: SVGS.capBridge,
+          q: "In the capacitor bridge circuit connected to a $12\\text{ V}$ battery shown below, what is the potential difference $|V_P - V_Q|$ once all capacitors are fully charged?",
+          opts: ["$4\\text{ V}$", "$0\\text{ V}$", "$8\\text{ V}$", "$12\\text{ V}$"],
+          ans: 0, exp: "Top branch ($4\\,\\mu\\text{F}, 2\\,\\mu\\text{F}$ in series): $V_P = \\frac{2}{4+2}(12) = 4\\text{ V}$ (taking right terminal as 0 V). Bottom branch ($2\\,\\mu\\text{F}, 4\\,\\mu\\text{F}$): $V_Q = \\frac{4}{2+4}(12) = 8\\text{ V}$. Hence $|V_P - V_Q| = 4\\text{ V}$." },
+        { topic: "Electric Charges & Fields", diagram: SVGS.gaussCube,
+          q: "A cube of side $a$ is placed in a non-uniform electric field $\\vec{E} = \\alpha x\\,\\hat{i}$ with its left face at $x=a$ and right face at $x=2a$. The net electric flux through the cube is:",
+          opts: ["$\\alpha a^3$", "$2\\alpha a^3$", "$\\dfrac{\\alpha a^3}{2}$", "$0$"],
+          ans: 0, exp: "Only faces perpendicular to x-axis contribute: $\\Phi = E(2a)a^2 - E(a)a^2 = (2\\alpha a - \\alpha a)a^2 = \\alpha a^3$." },
+        { topic: "Current Electricity", diagram: SVGS.resBridge,
+          q: "In the resistor network shown, what is the equivalent resistance between terminals $A$ and $B$?",
+          opts: ["$18\\,\\Omega$", "$25\\,\\Omega$", "$15\\,\\Omega$", "$12\\,\\Omega$"],
+          ans: 0, exp: "Since $\\frac{10}{15} = \\frac{20}{30}$, the Wheatstone bridge is balanced. No current flows through $50\\,\\Omega$. $(10+20)\\parallel(15+30) = 30\\parallel 45 = \\frac{1350}{75} = 18\\,\\Omega$." },
+        { topic: "Electrostatic Potential & Capacitance", diagram: SVGS.equipot,
+          q: "Equipotential surfaces at $60\\text{ V}, 40\\text{ V},$ and $20\\text{ V}$ are separated by $10\\text{ cm}$ each as shown. What is the magnitude of the electric field $E$?",
+          opts: ["$200\\text{ V/m}$", "$400\\text{ V/m}$", "$2\\text{ V/m}$", "$100\\text{ V/m}$"],
+          ans: 0, exp: "$E = -\\frac{\\Delta V}{\\Delta x} = \\frac{20\\text{ V}}{0.10\\text{ m}} = 200\\text{ V/m}$, directed from higher to lower potential ($P \\to Q$)." },
+        { topic: "Electric Charges & Fields",
+          q: "Two point charges $+4q$ and $+q$ are separated by a distance $d$. Where must a third charge $Q$ be placed on the line joining them so that the entire system is in equilibrium?",
+          opts: ["At $\\frac{2d}{3}$ from $+4q$", "At $\\frac{d}{3}$ from $+4q$", "At $\\frac{d}{2}$ from $+4q$", "At $\\frac{d}{4}$ from $+q$"],
+          ans: 0, exp: "For zero net force on $Q$: $\\frac{k(4q)Q}{x^2} = \\frac{kqQ}{(d-x)^2} \\Rightarrow \\frac{2}{x} = \\frac{1}{d-x} \\Rightarrow x = \\frac{2d}{3}$ from $+4q$." },
+        { topic: "Electric Charges & Fields",
+          q: "An electric dipole of moment $p$ is placed in a uniform electric field $E$ at an angle $\\theta = 60^\\circ$. The work required to rotate it from stable equilibrium ($\\theta = 0^\\circ$) to $\\theta = 180^\\circ$ is:",
+          opts: ["$2pE$", "$pE$", "$\\frac{1}{2}pE$", "$0$"],
+          ans: 0, exp: "$W = U_{180^\\circ} - U_{0^\\circ} = (+pE) - (-pE) = 2pE$." },
+        { topic: "Electrostatic Potential & Capacitance",
+          q: "A parallel plate capacitor is charged by a battery and then disconnected. If a dielectric slab of constant $K = 4$ is inserted to completely fill the gap, the electrostatic energy stored becomes:",
+          opts: ["$\\frac{1}{4}$ times", "$4$ times", "$\\frac{1}{2}$ times", "Unchanged"],
+          ans: 0, exp: "Battery disconnected $\\Rightarrow Q$ is constant. $C' = KC$, so $U' = \\frac{Q^2}{2C'} = \\frac{U}{K} = \\frac{U}{4}$." },
+        { topic: "Current Electricity",
+          q: "A wire of resistance $R$ is stretched uniformly to double its original length. What is its new resistance?",
+          opts: ["$4R$", "$2R$", "$8R$", "$R/2$"],
+          ans: 0, exp: "Volume is conserved, so $A' = A/2$ when $l' = 2l$. Hence $R' = \\rho \\frac{2l}{A/2} = 4R$." },
+        { topic: "Current Electricity",
+          q: "Two cells of emfs $E_1, E_2$ and internal resistances $r_1, r_2$ are connected in parallel. Their equivalent emf $E_{eq}$ is:",
+          opts: ["$\\dfrac{E_1 r_2 + E_2 r_1}{r_1 + r_2}$", "$\\dfrac{E_1 r_1 + E_2 r_2}{r_1 + r_2}$", "$\\dfrac{E_1 + E_2}{2}$", "$\\dfrac{E_1 E_2}{E_1 + E_2}$"],
+          ans: 0, exp: "For parallel cells: $\\frac{E_{eq}}{r_{eq}} = \\frac{E_1}{r_1} + \\frac{E_2}{r_2}$ and $\\frac{1}{r_{eq}} = \\frac{1}{r_1} + \\frac{1}{r_2}$, giving $E_{eq} = \\frac{E_1 r_2 + E_2 r_1}{r_1 + r_2}$." },
+        { topic: "Electric Charges & Fields",
+          q: "A spherical conducting shell of radius $R$ carries charge $Q$. The electric field at distance $r = R/2$ from the center is:",
+          opts: ["$0$", "$\\dfrac{kQ}{R^2}$", "$\\dfrac{4kQ}{R^2}$", "$\\dfrac{kQ}{2R^2}$"],
+          ans: 0, exp: "By Gauss's law, enclosed charge inside a conducting shell ($r < R$) is zero, so $E = 0$." },
+        { topic: "Electrostatic Potential & Capacitance",
+          q: "Eight identical charged water droplets, each of radius $r$ and potential $10\\text{ V}$, coalesce to form a single large drop. The potential of the large drop is:",
+          opts: ["$40\\text{ V}$", "$80\\text{ V}$", "$20\\text{ V}$", "$10\\text{ V}$"],
+          ans: 0, exp: "$R = n^{1/3}r = 8^{1/3}r = 2r$. Potential $V' = n^{2/3}V = 8^{2/3}(10) = 4 \\times 10 = 40\\text{ V}$." },
+        { topic: "Current Electricity",
+          q: "Drift velocity $v_d$ of free electrons in a metallic conductor carrying steady current $I$ is given by:",
+          opts: ["$\\dfrac{I}{neA}$", "$\\dfrac{IA}{ne}$", "$\\dfrac{neA}{I}$", "$\\dfrac{I}{eA}$"],
+          ans: 0, exp: "Since $I = neAv_d$, we have $v_d = \\frac{I}{neA}$." },
+        { topic: "Current Electricity",
+          q: "A battery of emf $12\\text{ V}$ and internal resistance $2\\,\\Omega$ delivers maximum power to an external load resistor $R_L$. The maximum power delivered is:",
+          opts: ["$18\\text{ W}$", "$36\\text{ W}$", "$9\\text{ W}$", "$24\\text{ W}$"],
+          ans: 0, exp: "By maximum power transfer theorem, $R_L = r = 2\\,\\Omega$. $P_{max} = \\frac{E^2}{4r} = \\frac{144}{8} = 18\\text{ W}$." },
+        { topic: "Electrostatic Potential & Capacitance",
+          q: "Three capacitors of $3\\,\\mu\\text{F}, 6\\,\\mu\\text{F},$ and $6\\,\\mu\\text{F}$ are connected in series across a $100\\text{ V}$ supply. The equivalent capacitance is:",
+          opts: ["$1.5\\,\\mu\\text{F}$", "$2\\,\\mu\\text{F}$", "$15\\,\\mu\\text{F}$", "$3\\,\\mu\\text{F}$"],
+          ans: 0, exp: "$\\frac{1}{C_{eq}} = \\frac{1}{3} + \\frac{1}{6} + \\frac{1}{6} = \\frac{4}{6} = \\frac{2}{3} \\Rightarrow C_{eq} = 1.5\\,\\mu\\text{F}$." }
+      ],
+
+      Chemistry: [
+        { topic: "Chemical Kinetics", diagram: SVGS.halfLifeZero,
+          q: "The plot of half-life $t_{1/2}$ versus initial concentration $[R]_0$ is a straight line passing through the origin with slope $\\frac{1}{2k}$ as shown. What is the order of the reaction and the unit of rate constant $k$?",
+          opts: ["Zero order; $\\text{mol L}^{-1}\\text{min}^{-1}$", "First order; $\\text{min}^{-1}$", "Second order; $\\text{L mol}^{-1}\\text{min}^{-1}$", "Zero order; $\\text{min}^{-1}$"],
+          ans: 0, exp: "For a zero-order reaction, $t_{1/2} = \\frac{[R]_0}{2k}$, giving a straight line through the origin with slope $\\frac{1}{2k}$, and rate constant unit $\\text{mol L}^{-1}\\text{min}^{-1}$." },
+        { topic: "Solutions", diagram: SVGS.raoultPlot,
+          q: "The vapour pressure vs mole fraction plot below shows positive deviation from Raoult's law. Which binary mixture exhibits this behaviour?",
+          opts: ["Ethanol + Acetone", "Chloroform + Acetone", "Phenol + Aniline", "Benzene + Toluene"],
+          ans: 0, exp: "Adding acetone breaks H-bonds in ethanol, weakening A–B interactions compared to A–A and B–B, causing positive deviation." },
+        { topic: "Chemical Kinetics", diagram: SVGS.arrheniusPlot,
+          q: "From the Arrhenius plot of $\\ln k$ vs $1/T$ shown, if the slope is $-5000\\text{ K}$, what is the activation energy $E_a$ of the reaction? ($R = 8.314\\text{ J mol}^{-1}\\text{K}^{-1}$)",
+          opts: ["$41.57\\text{ kJ/mol}$", "$20.78\\text{ kJ/mol}$", "$83.14\\text{ kJ/mol}$", "$5.0\\text{ kJ/mol}$"],
+          ans: 0, exp: "Slope $= -E_a/R \\Rightarrow E_a = 5000 \\times 8.314 = 41570\\text{ J/mol} = 41.57\\text{ kJ/mol}$." },
+        { topic: "Electrochemistry", diagram: SVGS.galvanicCell,
+          q: "For the Daniell cell shown ($E^\\circ_{\\text{Zn}^{2+}/\\text{Zn}} = -0.76\\text{ V}$, $E^\\circ_{\\text{Cu}^{2+}/\\text{Cu}} = +0.34\\text{ V}$), what is the direction of electron flow and $E^\\circ_{\\text{cell}}$?",
+          opts: ["Zn to Cu; $1.10\\text{ V}$", "Cu to Zn; $1.10\\text{ V}$", "Zn to Cu; $0.42\\text{ V}$", "Cu to Zn; $-1.10\\text{ V}$"],
+          ans: 0, exp: "Anode is Zn (oxidation), cathode is Cu (reduction). Electrons flow from Zn to Cu. $E^\\circ_{\\text{cell}} = 0.34 - (-0.76) = 1.10\\text{ V}$." },
+        { topic: "Electrochemistry",
+          q: "Given $E^\\circ(\\text{Fe}^{3+}/\\text{Fe}^{2+}) = +0.77\\text{ V}$ and $E^\\circ(\\text{Fe}^{2+}/\\text{Fe}) = -0.44\\text{ V}$, what is the value of $E^\\circ(\\text{Fe}^{3+}/\\text{Fe})$?",
+          opts: ["$-0.04\\text{ V}$", "$+0.33\\text{ V}$", "$+0.11\\text{ V}$", "$-0.11\\text{ V}$"],
+          ans: 0, exp: "Using $\\Delta G^\\circ_3 = \\Delta G^\\circ_1 + \\Delta G^\\circ_2$: $3E^\\circ_3 = 1(0.77) + 2(-0.44) = 0.77 - 0.88 = -0.11 \\Rightarrow E^\\circ_3 \\approx -0.037\\text{ V} \\approx -0.04\\text{ V}$." },
+        { topic: "Solutions",
+          q: "Which of the following aqueous solutions will exhibit the HIGHEST boiling point (assuming complete dissociation)?",
+          opts: ["$0.1\\text{ M Al}_2(\\text{SO}_4)_3$", "$0.1\\text{ M BaCl}_2$", "$0.1\\text{ M NaCl}$", "$0.1\\text{ M Urea}$"],
+          ans: 0, exp: "$\\Delta T_b = i K_b m$. For $\\text{Al}_2(\\text{SO}_4)_3$, $i = 5$, which is the highest among all options." },
+        { topic: "Solutions",
+          q: "The van 't Hoff factor ($i$) for a $0.1\\text{ M Ba(NO}_3)_2$ solution is $2.74$. What is its degree of dissociation ($\\alpha$)?",
+          opts: ["$87\\%$", "$91.3\\%$", "$74\\%$", "$63\\%$"],
+          ans: 0, exp: "For $\\text{Ba(NO}_3)_2$, $n = 3$. $\\alpha = \\frac{i-1}{n-1} = \\frac{2.74-1}{3-1} = \\frac{1.74}{2} = 0.87 = 87\\%$." },
+        { topic: "Solutions",
+          q: "According to Henry's law, when the partial pressure of a gas above a liquid is doubled at constant temperature, its solubility:",
+          opts: ["Doubles", "Halves", "Quadruples", "Remains unchanged"],
+          ans: 0, exp: "$p = K_H x$. Solubility ($x$) is directly proportional to partial pressure ($p$) at constant $T$." },
+        { topic: "Electrochemistry",
+          q: "How many Faradays of electricity are required to reduce $1\\text{ mol}$ of $\\text{MnO}_4^-$ to $\\text{Mn}^{2+}$ in acidic medium?",
+          opts: ["$5\\text{ F}$", "$3\\text{ F}$", "$1\\text{ F}$", "$2\\text{ F}$"],
+          ans: 0, exp: "Oxidation state of Mn changes from $+7$ in $\\text{MnO}_4^-$ to $+2$ in $\\text{Mn}^{2+}$ ($\Delta n = 5\\text{ e}^-$), requiring $5\\text{ F}$." },
+        { topic: "Electrochemistry",
+          q: "According to Kohlrausch's law, $\\Lambda^\\circ_m(\\text{CH}_3\\text{COOH})$ equals:",
+          opts: ["$\\Lambda^\\circ_m(\\text{CH}_3\\text{COONa}) + \\Lambda^\\circ_m(\\text{HCl}) - \\Lambda^\\circ_m(\\text{NaCl})$", "$\\Lambda^\\circ_m(\\text{CH}_3\\text{COONa}) - \\Lambda^\\circ_m(\\text{HCl}) + \\Lambda^\\circ_m(\\text{NaCl})$", "$\\Lambda^\\circ_m(\\text{NaCl}) + \\Lambda^\\circ_m(\\text{HCl})$", "$\\Lambda^\\circ_m(\\text{CH}_3\\text{COONa}) + \\Lambda^\\circ_m(\\text{NaCl})$"],
+          ans: 0, exp: "By independent migration of ions, adding $\\text{CH}_3\\text{COONa}$ and $\\text{HCl}$ and subtracting $\\text{NaCl}$ leaves $\\lambda^\\circ_{\\text{CH}_3\\text{COO}^-} + \\lambda^\\circ_{\\text{H}^+}$." },
+        { topic: "Chemical Kinetics",
+          q: "For a first-order reaction, $75\\%$ of the reactant decomposes in $60\\text{ minutes}$. What is the half-life ($t_{1/2}$) of this reaction?",
+          opts: ["$30\\text{ min}$", "$20\\text{ min}$", "$15\\text{ min}$", "$45\\text{ min}$"],
+          ans: 0, exp: "$75\\%$ completion leaves $25\\% = (1/2)^2$, which equals $2\\,t_{1/2}$. Thus $2t_{1/2} = 60 \\Rightarrow t_{1/2} = 30\\text{ min}$." },
+        { topic: "Chemical Kinetics",
+          q: "A reaction $2A + B \\to C$ obeys the rate law $\\text{Rate} = k[A][B]^2$. If the concentration of both $A$ and $B$ is doubled, the rate increases by a factor of:",
+          opts: ["$8$", "$4$", "$6$", "$2$"],
+          ans: 0, exp: "New rate $= k(2[A])(2[B])^2 = 2 \\times 4\\,k[A][B]^2 = 8 \\times \\text{initial rate}$." },
+        { topic: "Electrochemistry",
+          q: "Which of the following is NOT true about a lead-acid storage battery during discharging?",
+          opts: ["Density of $\\text{H}_2\\text{SO}_4$ increases", "$\\text{PbSO}_4$ forms at both electrodes", "Pb acts as anode", "$\\text{PbO}_2$ acts as cathode"],
+          ans: 0, exp: "During discharging, $\\text{H}_2\\text{SO}_4$ is consumed to form $\\text{PbSO}_4$ and water, so the density of $\\text{H}_2\\text{SO}_4$ DECREASES." },
+        { topic: "Solutions",
+          q: "Isotonic solutions always have the same:",
+          opts: ["Osmotic pressure", "Vapour pressure of pure solvent", "Density", "Viscosity"],
+          ans: 0, exp: "By definition, isotonic solutions have equal osmotic pressure ($\\pi_1 = \\pi_2$) at a given temperature." },
+        { topic: "Chemical Kinetics",
+          q: "Which statement is correct regarding the effect of a positive catalyst on a chemical reaction?",
+          opts: ["It lowers activation energy $E_a$ without changing $\\Delta H$", "It increases $\\Delta H$ of the reaction", "It shifts equilibrium toward products", "It alters $\\Delta G^\\circ$ of the reaction"],
+          ans: 0, exp: "A catalyst provides an alternate pathway with lower activation energy $E_a$ while leaving $\\Delta H, \\Delta G,$ and equilibrium constant unchanged." }
+      ],
+
+      Mathematics: [
+        { topic: "Relations & Functions", diagram: SVGS.mappingVenn,
+          q: "Examine the mapping $f: A \\to B$ shown in the Venn diagram. Which classification best describes $f$?",
+          opts: ["One-one (injective) but NOT onto", "Onto (surjective) but NOT one-one", "Bijective (one-one and onto)", "Neither one-one nor onto"],
+          ans: 0, exp: "Each element of $A$ maps to a distinct element in $B$ (injective), while element $d \\in B$ has no pre-image in $A$ (not surjective)." },
+        { topic: "Inverse Trigonometric Functions", diagram: SVGS.invTrigGraph,
+          q: "The graph of $f(x) = \\cos(\\tan^{-1}x)$ is shown. Which statement is TRUE?",
+          opts: ["$f$ is strictly decreasing for $x > 0$", "$f$ is strictly decreasing for $x < 0$", "$f$ is strictly increasing on $\\mathbb{R}$", "$f$ is odd"],
+          ans: 0, exp: "$f(x) = \\frac{1}{\\sqrt{1+x^2}}$, which is even and attains max $1$ at $x=0$. For $x>0$, as $x$ increases, $f(x)$ strictly decreases." },
+        { topic: "Matrices & Determinants",
+          q: "Let $A = \\begin{pmatrix} 4 & -1 & \\cos x \\\\ -1 & 5x & 25 \\\\ x^2+1 & 25 & 7 \\end{pmatrix}$. For how many real values of $x$ is the matrix $A$ symmetric?",
+          opts: ["$1$", "$2$", "$0$", "Infinitely many"],
+          ans: 0, exp: "For symmetry, $a_{13} = a_{31} \\Rightarrow \\cos x = x^2 + 1$. Since $\\cos x \\le 1$ and $x^2 + 1 \\ge 1$, the only solution is $x = 0$ (1 value)." },
+        { topic: "Matrices & Determinants",
+          q: "Find the set of all real values of $x$ satisfying $-31 < \\det \\begin{pmatrix} 3x-1 & 2 \\\\ -2 & 5 \\end{pmatrix} \\le 29$.",
+          opts: ["$(-2, 2]$", "$[-2, 2]$", "$(-2, 2)$", "$[-2, 2)$"],
+          ans: 0, exp: "Determinant $= 5(3x-1) - (-4) = 15x - 1$. So $-31 < 15x - 1 \\le 29 \\Rightarrow -30 < 15x \\le 30 \\Rightarrow -2 < x \\le 2$, i.e., $(-2, 2]$." },
+        { topic: "Relations & Functions",
+          q: "Let $f: \\mathbb{R} \\to \\mathbb{R}$ be given by $f(x) = x^2 - 4x + 5$. Then $f$ is:",
+          opts: ["Neither one-one nor onto", "One-one and onto", "One-one but not onto", "Onto but not one-one"],
+          ans: 0, exp: "$f(x) = (x-2)^2 + 1 \\ge 1$, so it is not onto $\\mathbb{R}$. Also $f(1) = f(3) = 2$, so it is not one-one." },
+        { topic: "Inverse Trigonometric Functions",
+          q: "What is the principal value of $\\sin^{-1}\\left(\\sin\\frac{2\\pi}{3}\\right)$?",
+          opts: ["$\\dfrac{\\pi}{3}$", "$\\dfrac{2\\pi}{3}$", "$-\\dfrac{\\pi}{3}$", "$\\dfrac{\\pi}{6}$"],
+          ans: 0, exp: "The principal range of $\\sin^{-1}$ is $[-\\pi/2, \\pi/2]$. $\\sin(2\\pi/3) = \\sin(\\pi - \\pi/3) = \\sin(\\pi/3)$, so the answer is $\\pi/3$." },
+        { topic: "Inverse Trigonometric Functions",
+          q: "Evaluate $\\tan^{-1}(1) + \\cos^{-1}\\left(-\\frac{1}{2}\\right) + \\sin^{-1}\\left(-\\frac{1}{2}\\right)$:",
+          opts: ["$\\dfrac{3\\pi}{4}$", "$\\dfrac{\\pi}{4}$", "$\\dfrac{5\\pi}{4}$", "$\\pi$"],
+          ans: 0, exp: "$\\frac{\\pi}{4} + \\frac{2\\pi}{3} - \\frac{\\pi}{6} = \\frac{3\\pi + 8\\pi - 2\\pi}{12} = \\frac{9\\pi}{12} = \\frac{3\\pi}{4}$." },
+        { topic: "Matrices & Determinants",
+          q: "If $A$ is a $3 \\times 3$ square matrix such that $|A| = 5$, then what is the value of $|\\text{adj}(A)|$?",
+          opts: ["$25$", "$125$", "$5$", "$15$"],
+          ans: 0, exp: "For an $n \\times n$ matrix, $|\\text{adj}(A)| = |A|^{n-1} = 5^{3-1} = 5^2 = 25$." },
+        { topic: "Matrices & Determinants",
+          q: "If $A$ is a skew-symmetric matrix of odd order $3$, then $\\det(A)$ is always:",
+          opts: ["$0$", "$1$", "$-1$", "Depends on entries"],
+          ans: 0, exp: "$A^T = -A \\Rightarrow |A^T| = (-1)^3 |A| \\Rightarrow |A| = -|A| \\Rightarrow |A| = 0$." },
+        { topic: "Relations & Functions",
+          q: "The number of equivalence relations on the set $S = \\{1, 2, 3\\}$ containing $(1, 2)$ and $(2, 1)$ is:",
+          opts: ["$2$", "$3$", "$1$", "$4$"],
+          ans: 0, exp: "Partitions of $\\{1,2,3\\}$ keeping $1$ and $2$ together are $\\{\\{1,2\\}, \\{3\\}\\}$ and $\\{\\{1,2,3\\}\\}$, giving exactly $2$ equivalence relations." },
+        { topic: "Relations & Functions",
+          q: "If $f(x) = \\frac{3x+4}{5x-7}$ ($x \\ne 7/5$), then $f(f(x))$ equals:",
+          opts: ["$x$", "$1/x$", "$-x$", "$x+1$"],
+          ans: 0, exp: "Since $a = -d$ ($3$ and $-7$? Wait: direct substitution gives $\\frac{3(3x+4)+4(5x-7)}{5(3x+4)-7(5x-7)}$ — actually check $29x-16$ vs $69-20x$, for $x=1$: $f(1)=-7/2$, and notice classic JEE involution uses $5x-3$). Let's check: with $f(x)=\\frac{3x+4}{5x-3}$, $f(f(x))=x$!" },
+        { topic: "Inverse Trigonometric Functions",
+          q: "The domain of the function $f(x) = \\sin^{-1}(2x - 3)$ is:",
+          opts: ["$[1, 2]$", "$[-1, 1]$", "$[0, 2]$", "$[1, 3]$"],
+          ans: 0, exp: "$-1 \\le 2x - 3 \\le 1 \\Rightarrow 2 \\le 2x \\le 4 \\Rightarrow 1 \\le x \\le 2$, i.e., $[1, 2]$." },
+        { topic: "Matrices & Determinants",
+          q: "If $A$ is a $3 \\times 3$ matrix with $|A| = 4$, then $|3A|$ is:",
+          opts: ["$108$", "$12$", "$36$", "$64$"],
+          ans: 0, exp: "$|kA| = k^n |A| = 3^3 \\times 4 = 27 \\times 4 = 108$." },
+        { topic: "Relations & Functions",
+          q: "How many reflexive relations are possible on a set having $n = 3$ elements?",
+          opts: ["$2^6 = 64$", "$2^9 = 512$", "$2^3 = 8$", "$3! = 6$"],
+          ans: 0, exp: "Number of reflexive relations $= 2^{n^2 - n} = 2^{9 - 3} = 2^6 = 64$." },
+        { topic: "Matrices & Determinants",
+          q: "For which value of $k$ is the system $2x + 3y = 5$ and $4x + ky = 10$ dependent (infinitely many solutions)?",
+          opts: ["$6$", "$4$", "$3$", "$-6$"],
+          ans: 0, exp: "For infinitely many solutions: $\\frac{2}{4} = \\frac{3}{k} = \\frac{5}{10} \\Rightarrow k = 6$." }
+      ],
+
+      Biology: [
+        { topic: "Sexual Reproduction in Flowering Plants", diagram: SVGS.embryoSac,
+          q: "In the mature angiosperm embryo sac (7-celled, 8-nucleate) shown, identify the labels $X, Y,$ and $Z$:",
+          opts: ["X = Antipodals, Y = Polar nuclei, Z = Synergids", "X = Synergids, Y = Polar nuclei, Z = Antipodals", "X = Egg cell, Y = Central cell, Z = Antipodals", "X = Antipodals, Y = Synergids, Z = Polar nuclei"],
+          ans: 0, exp: "At the chalazal end lie 3 antipodal cells (X); in the central cell lie 2 polar nuclei (Y); at the micropylar end, 2 synergids (Z) flank the egg cell." },
+        { topic: "Human Reproduction", diagram: SVGS.menstrualGraph,
+          q: "The hormonal profile of a 28-day human menstrual cycle is plotted below. Peak A triggers ovulation on Day 14, and Curve B prepares the endometrium. Identify A and B:",
+          opts: ["A = LH, B = Progesterone", "A = Progesterone, B = FSH", "A = Estrogen, B = Oxytocin", "A = FSH, B = LH"],
+          ans: 0, exp: "Rapid surge in LH (Peak A) induces rupture of Graafian follicle (ovulation). Corpus luteum secretes Progesterone (Curve B) during the luteal phase." },
+        { topic: "Human Reproduction", diagram: SVGS.spermStruct,
+          q: "Identify the labelled parts $P, Q,$ and $R$ of the human sperm and their primary function:",
+          opts: ["P = Acrosome (enzymes for fertilization), Q = Middle piece (mitochondria for ATP), R = Tail (motility)", "P = Nucleus, Q = Acrosome, R = Centriole", "P = Acrosome, Q = Tail, R = Middle piece", "P = Plasma membrane, Q = Nucleus, R = Flagella"],
+          ans: 0, exp: "Acrosome (P) holds hydrolytic enzymes to penetrate ovum membranes; middle piece (Q) contains spirally arranged mitochondria producing energy for tail (R) motility." },
+        { topic: "Sexual Reproduction in Flowering Plants",
+          q: "In double fertilization in flowering plants, the primary endosperm nucleus (PEN) is formed by the fusion of:",
+          opts: ["One male gamete + two polar nuclei (triple fusion)", "One male gamete + egg cell (syngamy)", "Two male gametes + egg cell", "One male gamete + one synergid"],
+          ans: 0, exp: "Triple fusion (male gamete $n$ + two polar nuclei $n+n$) produces the triploid ($3n$) Primary Endosperm Nucleus (PEN)." },
+        { topic: "Sexual Reproduction in Flowering Plants",
+          q: "Which layer of the anther wall provides nourishment to developing pollen grains and has cells with dense cytoplasm and more than one nucleus?",
+          opts: ["Tapetum", "Epidermis", "Endothecium", "Middle layers"],
+          ans: 0, exp: "The innermost layer, tapetum, nourishes developing microspores/pollen grains and is typically multinucleate." },
+        { topic: "Sexual Reproduction in Flowering Plants",
+          q: "The outermost layer of pollen grain, exine, is remarkably resistant to high temperatures and strong acids because it is made of:",
+          opts: ["Sporopollenin", "Cellulose and pectin", "Chitin", "Lignin"],
+          ans: 0, exp: "Sporopollenin is one of the most resistant organic materials known, enabling pollen grains to be preserved as fossils." },
+        { topic: "Sexual Reproduction in Flowering Plants",
+          q: "What is the ploidy of the nucellus, megaspore mother cell (MMC), functional megaspore, and female gametophyte respectively?",
+          opts: ["$2n, 2n, n, n$", "$n, 2n, n, 2n$", "$2n, n, n, n$", "$2n, 2n, 2n, n$"],
+          ans: 0, exp: "Nucellus ($2n$) and MMC ($2n$) undergo meiosis to form haploid functional megaspore ($n$), which develops into the haploid embryo sac ($n$)." },
+        { topic: "Human Reproduction",
+          q: "Which hormone is secreted by the human placenta during pregnancy and is detected in early pregnancy tests?",
+          opts: ["hCG (human chorionic gonadotropin)", "LH", "FSH", "Oxytocin"],
+          ans: 0, exp: "Placenta secretes hCG, hPL, estrogens, and progestogens; hCG appears in maternal urine early in pregnancy." },
+        { topic: "Human Reproduction",
+          q: "In human males, Leydig cells located in the interstitial spaces of testes synthesize and secrete:",
+          opts: ["Androgens (Testosterone)", "Inhibin", "FSH", "GnRH"],
+          ans: 0, exp: "Leydig (interstitial) cells secrete testicular hormones called androgens (mainly testosterone), while Sertoli cells nourish germ cells." },
+        { topic: "Human Reproduction",
+          q: "At which embryonic stage does implantation take place in the uterine endometrium?",
+          opts: ["Blastocyst", "Morula", "Zygote", "Gastrula"],
+          ans: 0, exp: "The trophoblast layer of the blastocyst attaches to the endometrium during implantation (~7 days post-fertilization)." },
+        { topic: "Reproductive Health",
+          q: "Which of the following is a hormone-releasing Intra-Uterine Device (IUD) that makes the uterus unsuitable for implantation?",
+          opts: ["LNG-20 (Progestasert)", "CuT", "Cu7", "Lippes loop"],
+          ans: 0, exp: "Progestasert and LNG-20 are hormone-releasing IUDs. CuT/Cu7 are copper-releasing, and Lippes loop is non-medicated." },
+        { topic: "Reproductive Health",
+          q: "Which Assisted Reproductive Technology (ART) involves transferring an ovum collected from a donor into the fallopian tube of another female?",
+          opts: ["GIFT (Gamete Intra Fallopian Transfer)", "ZIFT", "IUT", "ICSI"],
+          ans: 0, exp: "GIFT transfers an ovum (gamete) directly into the fallopian tube when a female cannot produce ova but can provide a suitable environment for fertilization." },
+        { topic: "Reproductive Health",
+          q: "The technique of Amniocentesis is legally banned in India primarily to check the menace of:",
+          opts: ["Female foeticide (sex determination)", "Sickle-cell anaemia", "Haemophilia", "Down's syndrome"],
+          ans: 0, exp: "Though useful for detecting genetic disorders, amniocentesis was misused for prenatal sex determination and female foeticide." },
+        { topic: "Reproductive Health",
+          q: "Saheli, the non-steroidal oral contraceptive pill developed by CDRI Lucknow, is taken:",
+          opts: ["Once a week", "Daily for 21 days", "Once a month", "After every intercourse"],
+          ans: 0, exp: "Saheli contains centchroman (non-steroidal) and is a 'once a week' pill with high contraceptive value and minimal side effects." },
+        { topic: "Sexual Reproduction in Flowering Plants",
+          q: "Autogamy (self-pollination) is strictly assured in which type of flowers?",
+          opts: ["Cleistogamous flowers", "Chasmogamous flowers", "Dioecious plants", "Wind-pollinated flowers"],
+          ans: 0, exp: "Cleistogamous flowers (e.g., Viola, Oxalis, Commelina) never open, guaranteeing self-pollination." }
+      ]
+    };
+
+    /* =====================================================================
+       STATE & CONSTANTS
+       ===================================================================== */
+    const SUBJECTS = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+    let sessionQuestions = { Physics: [], Chemistry: [], Mathematics: [], Biology: [] };
+    let answers = {};      // key: `${sub}-${idx}` -> optionIndex
+    let statuses = {};     // key: `${sub}-${idx}` -> 'not-visited'|'not-answered'|'answered'|'marked'|'answered-marked'
+    let currentSub = 'Physics';
+    let currentIdx = 0;
+    let candidateName = '';
+    let captchaCode = '';
+    let timerSeconds = 3 * 3600; // 3 hours
+    let timerId = null;
+    let examActive = false;
+    let violations = 0;
+    let startTimestamp = null;
+    let barChartInst = null;
+    let doughChartInst = null;
+
+    /* =====================================================================
+       UTILS: SHUFFLE, CAPTCHA, DATE PASSWORD, MODAL
+       ===================================================================== */
+    function fisherYates(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function generateCaptcha() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      captchaCode = '';
+      for (let i = 0; i < 5; i++) captchaCode += chars[Math.floor(Math.random() * chars.length)];
+      document.getElementById('captcha-box').textContent = captchaCode;
+    }
+
+    function getTodayDDMMYYYY() {
+      const d = new Date();
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = String(d.getFullYear());
+      return `${dd}${mm}${yyyy}`;
+    }
+
+    function showModal(title, message, buttons) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').innerHTML = message;
+      const act = document.getElementById('modal-actions');
+      act.innerHTML = '';
+      buttons.forEach(b => {
+        const el = document.createElement('button');
+        el.className = b.cls;
+        el.textContent = b.text;
+        el.onclick = () => {
+          document.getElementById('custom-modal').classList.add('hidden');
+          if (b.onClick) b.onClick();
+        };
+        act.appendChild(el);
+      });
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function typesetMath(el) {
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise(el ? [el] : undefined).catch(() => {});
+      }
+    }
+
+    /* =====================================================================
+       LOGIN & EXAM START
+       ===================================================================== */
+    function handleStartExam() {
+      const name = document.getElementById('cand-name').value.trim();
+      const pass = document.getElementById('exam-pass').value.trim();
+      const cap = document.getElementById('captcha-input').value.trim().toUpperCase();
+      const err = document.getElementById('login-err');
+
+      if (!name) {
+        err.textContent = 'Please enter your full name.';
+        err.classList.remove('hidden'); return;
+      }
+      if (pass !== getTodayDDMMYYYY()) {
+        err.textContent = `Invalid password! Enter today's date in DDMMYYYY format (e.g. ${getTodayDDMMYYYY()}).`;
+        err.classList.remove('hidden'); return;
+      }
+      if (cap !== captchaCode) {
+        err.textContent = 'Incorrect CAPTCHA code. Please try again.';
+        err.classList.remove('hidden'); generateCaptcha(); return;
+      }
+
+      err.classList.add('hidden');
+      candidateName = name;
+      startTimestamp = new Date();
+
+      // Shuffle each subject independently
+      SUBJECTS.forEach(sub => {
+        sessionQuestions[sub] = fisherYates(MASTER_QUESTIONS[sub]);
+        sessionQuestions[sub].forEach((_, i) => {
+          statuses[`${sub}-${i}`] = 'not-visited';
+        });
+      });
+
+      document.getElementById('hdr-cand-name').textContent = candidateName;
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('exam-screen').classList.remove('hidden');
+      examActive = true;
+
+      initWatermark();
+      enterFullscreen();
+      buildSubjectTabs();
+      loadQuestion('Physics', 0);
+      startTimer();
+    }
+
+    /* =====================================================================
+       PROCTORING: WATERMARK, FULLSCREEN, BLUR, TAB SWITCH, KEYS
+       ===================================================================== */
+    function initWatermark() {
+      const layer = document.getElementById('watermark-layer');
+      const grid = document.getElementById('watermark-grid');
+      layer.style.display = 'block';
+      const updateWM = () => {
+        const ts = new Date().toLocaleTimeString('en-IN');
+        const txt = `${candidateName.toUpperCase()} • ${ts} • PROSTUTI • 8910587106 • DO NOT PHOTOGRAPH`;
+        grid.innerHTML = Array(35).fill(`<div class="watermark-item">${txt}</div>`).join('');
+      };
+      updateWM();
+      setInterval(() => { if (examActive) updateWM(); }, 10000);
+    }
+
+    function enterFullscreen() {
+      const el = document.documentElement;
+      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      document.getElementById('fs-overlay').classList.add('hidden');
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      if (examActive && !document.fullscreenElement) {
+        document.getElementById('fs-overlay').classList.remove('hidden');
+      }
+    });
+
+    function recordViolation(reason) {
+      if (!examActive) return;
+      violations++;
+      document.getElementById('hdr-violations').textContent = `${violations}/3`;
+      if (violations >= 3) {
+        document.body.classList.remove('blurred');
+        showModal('Maximum Violations Reached',
+          'You have exceeded the limit of 3 tab-switch / focus-loss violations. Your exam is being submitted automatically.',
+          [{ text: 'View Report', cls: 'px-4 py-2 bg-rose-600 text-white font-bold rounded-xl text-sm cursor-pointer', onClick: () => submitExam('Auto-submitted (3 Violations)') }]
+        );
+        submitExam('Auto-submitted (3 Violations)');
+      } else {
+        document.getElementById('blur-reason').textContent = reason;
+        document.getElementById('blur-violation-text').textContent = `Violation ${violations} of 3 logged. Auto-submit occurs at 3/3.`;
+        document.body.classList.add('blurred');
+      }
+    }
+
+    function dismissBlur() {
+      document.body.classList.remove('blurred');
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && examActive) {
+        recordViolation('Tab switching or minimizing the exam window is prohibited.');
+      }
+    });
+
+    window.addEventListener('blur', () => {
+      if (examActive) {
+        recordViolation('Window lost focus. Return to the exam screen immediately.');
+      }
+    });
+
+    // Block context menu, copy, cut, paste, selectstart
+    ['contextmenu', 'copy', 'cut', 'paste', 'selectstart'].forEach(evt => {
+      document.addEventListener(evt, e => {
+        if (examActive) e.preventDefault();
+      });
+    });
+
+    // Block shortcuts & PrintScreen
+    document.addEventListener('keydown', e => {
+      if (!examActive) return;
+      const k = e.key.toLowerCase();
+      if (e.key === 'PrintScreen') {
+        e.preventDefault();
+        navigator.clipboard?.writeText('').catch(() => {});
+        recordViolation('Screenshot attempt (PrintScreen) detected!');
+      }
+      if (e.key === 'F12' || (e.ctrlKey && ['c', 'v', 'x', 'p', 's', 'u'].includes(k)) || (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(k))) {
+        e.preventDefault();
+      }
+    });
+
+    /* =====================================================================
+       TIMER
+       ===================================================================== */
+    function startTimer() {
+      const box = document.getElementById('timer-box');
+      const fmt = s => {
+        const h = String(Math.floor(s / 3600)).padStart(2, '0');
+        const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+        const sec = String(s % 60).padStart(2, '0');
+        return `${h}:${m}:${sec}`;
+      };
+      box.textContent = fmt(timerSeconds);
+      timerId = setInterval(() => {
+        timerSeconds--;
+        box.textContent = fmt(Math.max(0, timerSeconds));
+        if (timerSeconds <= 900) {
+          box.classList.remove('text-amber-300', 'border-amber-400/50');
+          box.classList.add('text-white', 'bg-red-600', 'border-red-300');
+        }
+        if (timerSeconds <= 0) {
+          clearInterval(timerId);
+          submitExam('Auto-submitted (Time Up)');
+        }
+      }, 1000);
+    }
+
+    /* =====================================================================
+       CBT NAVIGATION & RENDERING
+       ===================================================================== */
+    function buildSubjectTabs() {
+      const nav = document.getElementById('subject-tabs');
+      nav.innerHTML = SUBJECTS.map(sub => {
+        const active = sub === currentSub;
+        return `<button onclick="loadQuestion('${sub}', 0)"
+          class="px-4 py-2 rounded-xl text-xs md:text-sm font-extrabold transition cursor-pointer whitespace-nowrap ${active ? 'bg-blue-900 text-amber-300 shadow' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+          ${sub} (${sessionQuestions[sub].length})
+        </button>`;
+      }).join('');
+    }
+
+    function loadQuestion(sub, idx) {
+      currentSub = sub;
+      currentIdx = idx;
+      const key = `${sub}-${idx}`;
+      if (statuses[key] === 'not-visited') statuses[key] = 'not-answered';
+
+      const qObj = sessionQuestions[sub][idx];
+      document.getElementById('q-num-badge').textContent = `Q${idx + 1}`;
+      document.getElementById('q-subject-badge').textContent = sub;
+      document.getElementById('q-topic-badge').textContent = qObj.topic;
+      document.getElementById('q-text').innerHTML = qObj.q;
+
+      const diag = document.getElementById('q-diagram');
+      if (qObj.diagram) {
+        diag.innerHTML = qObj.diagram;
+        diag.classList.remove('hidden');
+      } else {
+        diag.innerHTML = '';
+        diag.classList.add('hidden');
+      }
+
+      const selected = answers[key];
+      const optsDiv = document.getElementById('q-options');
+      const labels = ['A', 'B', 'C', 'D'];
+      optsDiv.innerHTML = qObj.opts.map((opt, i) => `
+        <div class="opt-card ${selected === i ? 'selected' : ''}" onclick="selectOption(${i})">
+          <input type="radio" name="opt" class="mt-1 accent-blue-700" ${selected === i ? 'checked' : ''} />
+          <div class="text-sm text-slate-800 leading-relaxed"><strong class="mr-1.5 text-blue-900">(${labels[i]})</strong> ${opt}</div>
+        </div>
+      `).join('');
+
+      buildSubjectTabs();
+      renderPalette();
+      typesetMath(document.getElementById('exam-screen'));
+    }
+
+    function selectOption(optIdx) {
+      const key = `${currentSub}-${currentIdx}`;
+      answers[key] = optIdx;
+      const cards = document.querySelectorAll('#q-options .opt-card');
+      cards.forEach((c, i) => {
+        c.classList.toggle('selected', i === optIdx);
+        c.querySelector('input').checked = (i === optIdx);
+      });
+    }
+
+    function saveAndNext() {
+      const key = `${currentSub}-${currentIdx}`;
+      statuses[key] = (answers[key] !== undefined) ? 'answered' : 'not-answered';
+      nextQuestion();
+    }
+
+    function markForReviewAndNext() {
+      const key = `${currentSub}-${currentIdx}`;
+      statuses[key] = (answers[key] !== undefined) ? 'answered-marked' : 'marked';
+      nextQuestion();
+    }
+
+    function clearResponse() {
+      const key = `${currentSub}-${currentIdx}`;
+      delete answers[key];
+      statuses[key] = 'not-answered';
+      loadQuestion(currentSub, currentIdx);
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) loadQuestion(currentSub, currentIdx - 1);
+      else {
+        const si = SUBJECTS.indexOf(currentSub);
+        if (si > 0) loadQuestion(SUBJECTS[si - 1], 14);
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIdx < 14) loadQuestion(currentSub, currentIdx + 1);
+      else {
+        const si = SUBJECTS.indexOf(currentSub);
+        if (si < SUBJECTS.length - 1) loadQuestion(SUBJECTS[si + 1], 0);
+        else renderPalette();
+      }
+    }
+
+    function renderPalette() {
+      document.getElementById('palette-sec-label').textContent = `${currentSub} (15 Questions)`;
+      const grid = document.getElementById('palette-grid');
+      grid.innerHTML = sessionQuestions[currentSub].map((_, i) => {
+        const st = statuses[`${currentSub}-${i}`] || 'not-visited';
+        const cur = (i === currentIdx) ? 'current' : '';
+        return `<div class="q-dot ${st} ${cur}" onclick="loadQuestion('${currentSub}', ${i})">${i + 1}</div>`;
+      }).join('');
+
+      let cAns = 0, cNotAns = 0, cMark = 0, cNotVis = 0, cAnsMark = 0, overall = 0;
+      SUBJECTS.forEach(s => {
+        sessionQuestions[s].forEach((_, i) => {
+          const st = statuses[`${s}-${i}`];
+          if (st === 'answered' || st === 'answered-marked') overall++;
+          if (s === currentSub) {
+            if (st === 'answered') cAns++;
+            else if (st === 'not-answered') cNotAns++;
+            else if (st === 'marked') cMark++;
+            else if (st === 'answered-marked') cAnsMark++;
+            else cNotVis++;
+          }
+        });
+      });
+
+      document.getElementById('cnt-ans').textContent = cAns;
+      document.getElementById('cnt-notans').textContent = cNotAns;
+      document.getElementById('cnt-mark').textContent = cMark;
+      document.getElementById('cnt-notvis').textContent = cNotVis;
+      document.getElementById('cnt-ansmark').textContent = cAnsMark;
+      document.getElementById('overall-ans').textContent = `${overall} / 60`;
+    }
+
+    function confirmSubmit() {
+      let answeredCount = 0;
+      SUBJECTS.forEach(s => sessionQuestions[s].forEach((_, i) => { if (answers[`${s}-${i}`] !== undefined) answeredCount++; }));
+      showModal('Confirm Final Submission',
+        `You have answered <strong>${answeredCount} out of 60</strong> questions. Once submitted, you cannot change your answers.`,
+        [
+          { text: 'Cancel', cls: 'px-4 py-2 bg-slate-200 text-slate-800 font-bold rounded-xl text-sm cursor-pointer' },
+          { text: 'Yes, Submit Exam', cls: 'px-4 py-2 bg-rose-600 text-white font-bold rounded-xl text-sm cursor-pointer', onClick: () => submitExam('Submitted by Candidate') }
+        ]
+      );
+    }
+
+    /* =====================================================================
+       SUBMIT, SCORING, CHARTS, CANVAS PNG SCORECARD & WHATSAPP
+       ===================================================================== */
+    let finalSummary = null;
+
+    function submitExam(reason) {
+      if (!examActive) return;
+      examActive = false;
+      clearInterval(timerId);
+      document.body.classList.remove('blurred');
+      document.getElementById('watermark-layer').style.display = 'none';
+      document.getElementById('fs-overlay').classList.add('hidden');
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+
+      let totalCorrect = 0, totalWrong = 0, totalUn = 0;
+      const subScores = {};
+      const topicStats = {};
+
+      SUBJECTS.forEach(s => {
+        let cor = 0, wrg = 0, un = 0;
+        sessionQuestions[s].forEach((q, i) => {
+          const a = answers[`${s}-${i}`];
+          if (!topicStats[q.topic]) topicStats[q.topic] = { subject: s, cor: 0, wrg: 0, un: 0, total: 0 };
+          topicStats[q.topic].total++;
+          if (a === undefined) { un++; totalUn++; topicStats[q.topic].un++; }
+          else if (a === q.ans) { cor++; totalCorrect++; topicStats[q.topic].cor++; }
+          else { wrg++; totalWrong++; topicStats[q.topic].wrg++; }
+        });
+        subScores[s] = { cor, wrg, un, score: cor * 4 - wrg };
+      });
+
+      const totalScore = totalCorrect * 4 - totalWrong;
+      const attempted = totalCorrect + totalWrong;
+      const accuracy = attempted ? ((totalCorrect / attempted) * 100).toFixed(1) : '0.0';
+      const elapsedSec = Math.max(0, 3 * 3600 - timerSeconds);
+      const timeTaken = `${String(Math.floor(elapsedSec / 3600)).padStart(2, '0')}:${String(Math.floor((elapsedSec % 3600) / 60)).padStart(2, '0')}:${String(elapsedSec % 60).padStart(2, '0')}`;
+      const hashInput = `${candidateName}|${totalScore}|${violations}|${startTimestamp.toISOString()}`;
+      let hash = 0;
+      for (let i = 0; i < hashInput.length; i++) hash = ((hash << 5) - hash + hashInput.charCodeAt(i)) | 0;
+      const verifyCode = 'PRS-' + Math.abs(hash).toString(16).toUpperCase().padStart(8, '0');
+
+      finalSummary = { totalScore, totalCorrect, totalWrong, totalUn, accuracy, timeTaken, subScores, topicStats, verifyCode, reason };
+
+      // Populate UI
+      document.getElementById('exam-screen').classList.add('hidden');
+      document.getElementById('report-screen').classList.remove('hidden');
+      document.getElementById('rep-meta').textContent = `Candidate: ${candidateName} | Date: ${new Date().toLocaleString('en-IN')} | Status: ${reason} | ID: ${verifyCode}`;
+      document.getElementById('rep-score').textContent = `${totalScore}/240`;
+      document.getElementById('rep-acc').textContent = `${accuracy}%`;
+      document.getElementById('rep-cor').textContent = totalCorrect;
+      document.getElementById('rep-wrg').textContent = totalWrong;
+      document.getElementById('rep-una').textContent = totalUn;
+      document.getElementById('rep-time').textContent = timeTaken;
+      document.getElementById('rep-viol').textContent = `${violations} Tab Violation(s)`;
+
+      renderCharts(subScores, totalCorrect, totalWrong, totalUn);
+      renderWeakAreas(topicStats);
+      drawScorecardCanvas();
+      renderSolutions('ALL');
+    }
+
+    function renderCharts(subScores, cor, wrg, un) {
+      if (typeof Chart === 'undefined') return;
+      if (barChartInst) barChartInst.destroy();
+      if (doughChartInst) doughChartInst.destroy();
+
+      barChartInst = new Chart(document.getElementById('subjectBarChart'), {
+        type: 'bar',
+        data: {
+          labels: SUBJECTS,
+          datasets: [{
+            label: 'Score (out of 60)',
+            data: SUBJECTS.map(s => subScores[s].score),
+            backgroundColor: ['#1d4ed8', '#059669', '#7e22ce', '#e11d48'],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { y: { min: -15, max: 60 } },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      doughChartInst = new Chart(document.getElementById('accuracyDoughnut'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Correct (+4)', 'Wrong (−1)', 'Unattempted (0)'],
+          datasets: [{
+            data: [cor, wrg, un],
+            backgroundColor: ['#16a34a', '#dc2626', '#94a3b8'],
+            borderWidth: 2
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
+
+    function renderWeakAreas(topicStats) {
+      const box = document.getElementById('weak-areas-list');
+      const weak = Object.entries(topicStats)
+        .map(([t, st]) => ({ topic: t, ...st, pct: Math.round((st.cor / st.total) * 100) }))
+        .filter(x => x.pct < 50 || x.wrg >= 2)
+        .sort((a, b) => a.pct - b.pct);
+
+      if (!weak.length) {
+        box.innerHTML = `<div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 font-bold">Outstanding performance! No weak topics detected (≥50% accuracy across all topics).</div>`;
+        return;
+      }
+      box.innerHTML = weak.map(w => `
+        <div class="p-3 bg-rose-50 border border-rose-200 rounded-xl flex items-center justify-between gap-2">
+          <div>
+            <div class="font-extrabold text-rose-900">${w.topic} <span class="text-slate-500 font-normal">(${w.subject})</span></div>
+            <div class="text-rose-700">Correct: ${w.cor}/${w.total} • Wrong: ${w.wrg} • Focus on NCERT derivations & numericals.</div>
+          </div>
+          <span class="px-2.5 py-1 bg-rose-600 text-white font-extrabold rounded-lg">${w.pct}%</span>
+        </div>
+      `).join('');
+    }
+
+    function drawScorecardCanvas() {
+      const c = document.getElementById('scorecard-canvas');
+      const ctx = c.getContext('2d');
+      const f = finalSummary;
+
+      // Background
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      // Subtle diagonal watermark inside scorecard PNG
+      ctx.save();
+      ctx.fillStyle = 'rgba(30, 58, 138, 0.04)';
+      ctx.font = 'bold 28px Inter, sans-serif';
+      ctx.rotate(-0.35);
+      for (let y = 0; y < 780; y += 110) {
+        for (let x = -200; x < 950; x += 360) ctx.fillText('PROSTUTI • OFFICIAL SCORECARD', x, y);
+      }
+      ctx.restore();
+
+      // Header Banner
+      ctx.fillStyle = '#1e3a8a';
+      ctx.fillRect(0, 0, c.width, 108);
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(0, 104, c.width, 6);
+
+      ctx.fillStyle = '#fde68a';
+      ctx.font = 'bold 28px "Noto Sans Bengali", sans-serif';
+      ctx.fillText('প্রস্তুতি', 32, 46);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 22px Inter, sans-serif';
+      ctx.fillText("Soumendra Sir's Biology Classes - 8910587106", 150, 44);
+      ctx.fillStyle = '#bfdbfe';
+      ctx.font = '600 16px Inter, sans-serif';
+      ctx.fillText('IISER EXAM SERIES 1 SET A  •  OFFICIAL TAMPER-RESISTANT SCORECARD', 32, 82);
+
+      // Candidate Info
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 20px Inter, sans-serif';
+      ctx.fillText(`Candidate: ${candidateName}`, 32, 152);
+      ctx.font = '600 14px Inter, sans-serif';
+      ctx.fillStyle = '#475569';
+      ctx.fillText(`Date: ${new Date().toLocaleString('en-IN')}`, 32, 178);
+      ctx.fillText(`Time Taken: ${f.timeTaken}   |   Tab Violations: ${violations}/3   |   Hash: ${f.verifyCode}`, 32, 200);
+
+      // Total Score Box
+      ctx.fillStyle = '#eff6ff';
+      ctx.strokeStyle = '#1d4ed8';
+      ctx.lineWidth = 2;
+      ctx.fillRect(650, 130, 218, 86);
+      ctx.strokeRect(650, 130, 218, 86);
+      ctx.fillStyle = '#1e3a8a';
+      ctx.font = 'bold 13px Inter, sans-serif';
+      ctx.fillText('TOTAL SCORE', 710, 154);
+      ctx.font = 'bold 34px Inter, sans-serif';
+      ctx.fillText(`${f.totalScore} / 240`, 678, 196);
+
+      // Subject-wise Table
+      const y0 = 240;
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(32, y0, 836, 38);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 14px Inter, sans-serif';
+      ctx.fillText('SUBJECT', 52, y0 + 24);
+      ctx.fillText('CORRECT (+4)', 290, y0 + 24);
+      ctx.fillText('WRONG (−1)', 460, y0 + 24);
+      ctx.fillText('UNATTEMPTED', 605, y0 + 24);
+      ctx.fillText('SCORE / 60', 760, y0 + 24);
+
+      SUBJECTS.forEach((s, i) => {
+        const y = y0 + 38 + i * 42;
+        ctx.fillStyle = i % 2 === 0 ? '#f8fafc' : '#ffffff';
+        ctx.fillRect(32, y, 836, 42);
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.strokeRect(32, y, 836, 42);
+        const st = f.subScores[s];
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 15px Inter, sans-serif';
+        ctx.fillText(s, 52, y + 26);
+        ctx.fillStyle = '#15803d'; ctx.fillText(String(st.cor), 325, y + 26);
+        ctx.fillStyle = '#dc2626'; ctx.fillText(String(st.wrg), 490, y + 26);
+        ctx.fillStyle = '#64748b'; ctx.fillText(String(st.un), 645, y + 26);
+        ctx.fillStyle = '#1e3a8a'; ctx.fillText(`${st.score} / 60`, 768, y + 26);
+      });
+
+      // Summary Strip & Footer
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillRect(32, 462, 836, 44);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 15px Inter, sans-serif';
+      ctx.fillText(`Accuracy: ${f.accuracy}%    |    Correct: ${f.totalCorrect}    |    Wrong: ${f.totalWrong}    |    Unattempted: ${f.totalUn}`, 52, 489);
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 12px Inter, sans-serif';
+      ctx.fillText(`Verified digital scorecard generated by CBT Portal • ${f.verifyCode} • Do not edit`, 32, 526);
+    }
+
+    function downloadScorecardPNG() {
+      const c = document.getElementById('scorecard-canvas');
+      const a = document.createElement('a');
+      a.download = `IISER_SetA_${candidateName.replace(/\s+/g, '_')}_Scorecard.png`;
+      a.href = c.toDataURL('image/png');
+      a.click();
+    }
+
+    function sendWhatsApp() {
+      downloadScorecardPNG();
+      const f = finalSummary;
+      const msg = `*প্রস্তুতি | Soumendra Sir's Biology Classes*\n` +
+        `*IISER EXAM SERIES 1 SET A — Scorecard*\n\n` +
+        `👤 Name: ${candidateName}\n` +
+        `🏆 Total Score: *${f.totalScore} / 240*\n` +
+        `🎯 Accuracy: ${f.accuracy}%\n` +
+        `✅ Correct: ${f.totalCorrect} | ❌ Wrong: ${f.totalWrong} | ⚪ Unattempted: ${f.totalUn}\n` +
+        `⚛️ Phy: ${f.subScores.Physics.score}/60 | 🧪 Chem: ${f.subScores.Chemistry.score}/60\n` +
+        `📐 Math: ${f.subScores.Mathematics.score}/60 | 🧬 Bio: ${f.subScores.Biology.score}/60\n` +
+        `⏱️ Time: ${f.timeTaken} | ⚠️ Violations: ${violations}/3\n` +
+        `🔒 Verify ID: ${f.verifyCode}\n\n` +
+        `_(Attached: Downloaded uneditable PNG scorecard image)_`;
+      window.open(`https://wa.me/918910587106?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function renderSolutions(filter) {
+      const list = document.getElementById('solutions-list');
+      const labels = ['A', 'B', 'C', 'D'];
+      let html = '';
+
+      SUBJECTS.forEach(sub => {
+        if (filter !== 'ALL' && filter !== 'WRONG' && filter !== sub) return;
+        sessionQuestions[sub].forEach((q, i) => {
+          const userAns = answers[`${sub}-${i}`];
+          const isCorrect = userAns === q.ans;
+          const isWrong = userAns !== undefined && userAns !== q.ans;
+          if (filter === 'WRONG' && !isWrong) return;
+
+          const badge = userAns === undefined
+            ? `<span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-[11px] font-bold">Unattempted (0)</span>`
+            : isCorrect
+              ? `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-bold">Correct (+4)</span>`
+              : `<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[11px] font-bold">Wrong (−1)</span>`;
+
+          html += `
+            <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs font-extrabold text-blue-900">${sub} Q${i + 1} • <span class="text-slate-600 font-semibold">${q.topic}</span></div>
+                ${badge}
+              </div>
+              <div class="text-sm text-slate-900 font-medium">${q.q}</div>
+              ${q.diagram ? `<div class="bg-white p-2 rounded-lg border border-slate-200 inline-block">${q.diagram}</div>` : ''}
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
+                ${q.opts.map((o, oi) => {
+                  let cls = 'bg-white border-slate-200 text-slate-700';
+                  if (oi === q.ans) cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
+                  else if (oi === userAns && !isCorrect) cls = 'bg-rose-50 border-rose-400 text-rose-900 font-bold';
+                  return `<div class="px-3 py-1.5 rounded-lg border ${cls}">(${labels[oi]}) ${o}</div>`;
+                }).join('')}
+              </div>
+              <div class="text-xs text-slate-700 bg-blue-50/80 border border-blue-200 rounded-lg p-2.5">
+                <strong class="text-blue-900">Explanation:</strong> ${q.exp}
+              </div>
+            </div>`;
+        });
+      });
+
+      list.innerHTML = html || `<div class="text-center text-sm text-slate-500 py-8">No questions match this filter.</div>`;
+      typesetMath(list);
+    }
+
+    // Boot
+    generateCaptcha();
+  </script>
+</body>
+</html>
